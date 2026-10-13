@@ -9,8 +9,13 @@ description = "P5 Semester GNN Project"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    # Put your core external dependencies here if you want to phase out requirements.txt,
-    # or you can leave this empty and keep using requirements.txt
+    "torch           == 2.14.1",
+    "torch-geometric == 2.8.1",
+    "pandas          == 3.0.6",
+    "matplotlib      == 3.11.2",
+    "numpy           == 2.5.4",
+    "networkx        == 3.7",
+    "scipy           == 1.18.1"
 ]
 
 [tool.setuptools.packages.find]
