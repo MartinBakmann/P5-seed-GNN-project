@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
+PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Get the second parent (project root)
 
 RESULTS_ROOT = PROJECT_ROOT / "results"
 FIGURES_ROOT = PROJECT_ROOT / "figures"

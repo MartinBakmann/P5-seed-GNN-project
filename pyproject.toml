@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gnn_seed_project"
+version = "0.1.0"
+description = "P5 Semester GNN Project"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    # Put your core external dependencies here if you want to phase out requirements.txt,
+    # or you can leave this empty and keep using requirements.txt
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

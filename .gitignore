@@ -181,9 +181,9 @@ cython_debug/
 .cursorindexingignore
 
 .DS_Store
-/gcn_seed_project/data/
-/gcn_seed_project/results/
-/gcn_seed_project/figures/
+/data/
+/results/
+/figures/
 
 .vscode/settings.json
 #.idea/P5-seed-GNN-project.iml

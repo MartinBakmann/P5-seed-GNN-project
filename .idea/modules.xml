@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/.idea/P5-seed-GNN-project.iml" filepath="$PROJECT_DIR$/.idea/P5-seed-GNN-project.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/gnn_seed_project.iml" filepath="$PROJECT_DIR$/.idea/gnn_seed_project.iml" />
     </modules>
   </component>
 </project>

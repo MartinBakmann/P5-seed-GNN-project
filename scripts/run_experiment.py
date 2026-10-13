@@ -1,15 +1,10 @@
-# pyright: reportAttributeAccessIssue=false
-#! The above is made to ignore the attibute access warning from the linter
-#! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
-
 # Libs
-import src.dataset as loaders
+import gcn_seed_project.dataset as loaders
 
 # Own modules
-from src.experiment import run_seed_experiment
-from src.results import save_node_results
-
-from src.config import (
+from gcn_seed_project.experiment import run_seed_experiment
+from gcn_seed_project.results import save_node_results
+from gcn_seed_project.consts import (
       DATA_ROOT
     , HIDDEN_CHANNELS
     , DROPOUT
@@ -66,7 +61,7 @@ def main():
     print()
 
     print(f"Shape/size of results: {correct_rates.shape}")  # Number of entries/nodes
-    print(f"Minimum rate: {correct_rates.min().item()}")            # The rate at whitch a specific (the worst) node was correctly classified
+    print(f"Minimum rate: {correct_rates.min().item()}")            # The rate at which a specific (the worst) node was correctly classified
     print(f"Max rate: {correct_rates.max().item()}")
 
     test_rates = correct_rates[data.test_mask]

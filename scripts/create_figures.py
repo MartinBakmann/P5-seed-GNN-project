@@ -1,16 +1,12 @@
-# pyright: reportAttributeAccessIssue=false
-#! The above is made to ignore the attribute access warning from the linter
-#! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
-
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 import networkx as nx
 import pandas as pd
 
-from src.dataset import load_planetoid
-from src.visualization import create_graph_layout
+from gcn_seed_project.dataset import load_planetoid
+from gcn_seed_project.visualization import create_graph_layout
 
-from src.config import (
+from gcn_seed_project.consts import (
     DATA_ROOT,
     RESULTS_ROOT,
     FIGURES_ROOT,

@@ -23,6 +23,7 @@ def run_seed_experiment(
 
     for seed in seeds:
         set_seed(seed)
+        print(f"Training on seed {seed}")
 
         model = GCN(
             in_channels = dataset.num_node_features,

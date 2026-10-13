@@ -1,8 +1,22 @@
 # P5-seed-GNN-project
 
-To install required modules/libs run the following terminal command: `pip install -r requirements.txt`
+This project is implemented as modules. To run it, you need to use pip, which will then generate metadata folders which will set up the links between the files where relevant. This is to simplify running the program.
+
+To install the project, go to root, and run the command: `pip install -e .` (including the full stop). Doing this will also install dependencies, and generate a .egg-info folder in `src/` (because src is marked as the source folder).
+
+Inside each module folder, there is a `__init__.py` file. This file is the API, and it essentially exports whatever we want to the scripts. Anything in the `src` folder should not be run on its own. Only run things in the `scripts` folder.
 
 ## How to run
+
+To run experiments: `python scripts/run_experiment.py`
+
+To generate figures/visualizations `python scripts/create_figures.py`
+
+> For Mac/Apple users: Use `python3` instead.
+
+---
+
+Old way (for reference):
 
 To run the program, you need to run the files as modules, rather than a normal program. If you are running this using the VSCode launch options .json file, this is already done, and you do not need to deal with it.
 
@@ -34,7 +48,7 @@ This is a baseline coding standard for the project. Subject to change upon revie
   - Function length: If a function becomes very large, split it into smaller parts... SOLID :3
   - Arguments: If a function takes a lot of arguments, either; Split it up into smaller functions, or make linebreaks in the formal parameters, of the function definition?
 - Variable names: Use snake_case for regular variables and lowercase single-word names when appropriate. Use descriptive names that explain purpose, not just type. Example: `train_loader`, `hidden_dim`, `num_epochs`.
-- Constants: Use UPPER_SNAKE_CASE for constants. Example: `LEARNING_RATE`, `DEFAULT_BATCH_SIZE`. All constants should be added to the `config.py` file
+- Constants: Use UPPER_SNAKE_CASE for constants. Example: `LEARNING_RATE`, `DEFAULT_BATCH_SIZE`. All constants should be added to the `consts.py` file
 - Private/internal names: Prefix internal variables and helper methods with a single underscore when they are not intended to be part of the public API. Example: `_prepare_inputs`, `_cache_results`.
 - File names: Use lowercase snake_case. Example: `data_loader.py`, `train_model.py`, `model_utils.py`.
   - Keep one (maybe two) functions in one file (one *functional unit* per file (separation of concerns)). This is to avoid merge conflicts. A multitude of (organised) files is preferable to merge conflicts. If the file-tree becomes too confusing, take it up with the group so we can refactor/organise folders as a group.
