@@ -1,0 +1,46 @@
+import pandas as pd
+from pathlib import Path
+import numpy as np
+
+def save_run_results(run_results, path):
+    Path(path).parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    dataframe = pd.DataFrame(run_results)
+
+    dataframe.to_csv(path, index=False)
+
+def save_node_results(
+    data,
+    correct_counts,
+    correct_rates,
+    path
+):
+    Path(path).parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    splits = np.full(
+        data.num_nodes,
+        "unassigned",
+        dtype=object
+    )
+
+    splits[data.train_mask.cpu().numpy()] = "train"
+    splits[data.val_mask.cpu().numpy()] = "validation"
+    splits[data.test_mask.cpu().numpy()] = "test"
+
+    node_df = pd.DataFrame({
+        "node_id": range(data.num_nodes),
+        "true_class": data.y.cpu().numpy(),
+        "split": splits,
+        "correct_count": correct_counts.cpu().numpy(),
+        "correct_rate": correct_rates.cpu().numpy()
+    })
+
+    node_df.to_csv(path, index=False)
+
+    return node_df
