@@ -9,10 +9,10 @@ def run_seed_experiment(
     dataset,
     data,
     seeds,
-    hidden_channels,
-    dropout,
-    learning_rate,
-    max_epochs
+    hidden_channels: int,
+    dropout: float,
+    learning_rate: float,
+    max_epochs: int
 ):
     run_results = []
 
@@ -40,6 +40,7 @@ def run_seed_experiment(
 
         predictions = predict(model, data)
 
+        # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
         train_acc = accuracy(
             predictions,
             data.y,
@@ -58,9 +59,10 @@ def run_seed_experiment(
             data.test_mask
         )
 
-        correct = predictions == data.y
+        correct = predictions == data.y     # Which nodes were correctly classified
         correct.int()
-        correct_counts += correct.int()
+        correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
+        # Correct_counts is a 2-tensor/matrix
 
         run_result = {
             "seed": seed,
@@ -74,6 +76,7 @@ def run_seed_experiment(
 
         run_results.append(run_result)
 
+    # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
 
     return run_results, correct_counts, correct_rates

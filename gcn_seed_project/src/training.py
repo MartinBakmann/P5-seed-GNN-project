@@ -1,10 +1,12 @@
+# pyright: reportArgumentType=false
+
 import torch
 import torch.nn as nn
 import copy
 
 
 def train_model(
-    model,
+    model: nn.Module,
     data,
     learning_rate,
     max_epochs
@@ -70,8 +72,8 @@ def train_model(
                 best_train_loss = current_loss.item()
                 best_epoch = epoch
 
-
-    model.load_state_dict(best_model_state)
+    # torch is mad, because Mapping and dict are different. It des not really matter, it works regardless (hence the warning suppresion at the top)
+    model.load_state_dict(best_model_state) # When done with training, load the best weights. These weights are the ones used during evaluations.
 
     return {
         "best_epoch": best_epoch,

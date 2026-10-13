@@ -1,7 +1,7 @@
 import torch
-import torch.nn as nn
+from torch.nn import Module
 
-def predict(model, data):
+def predict(model: Module, data):
     model.eval()
 
     with torch.no_grad():
@@ -18,3 +18,4 @@ def accuracy(predictions, labels, mask):
     
     accuracy = correct.float().mean()
     return accuracy
+

@@ -2,7 +2,7 @@
 #! The above is made to ignore the attibute access warning from the linter
 #! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
 
-from src.dataset import load_cora
+from src.dataset import load_planetoid
 from src.visualization import create_graph_layout
 
 import matplotlib.pyplot as plt
@@ -13,11 +13,12 @@ import pandas as pd
 from src.config import (
     DATA_ROOT,
     RESULTS_ROOT,
-    FIGURES_ROOT
+    FIGURES_ROOT,
+    DATASETS
 )
 
 
-dataset, data = load_cora(DATA_ROOT)
+dataset, data = load_planetoid(DATA_ROOT, DATASETS["Cora"])
 
 node_results = pd.read_csv(
     RESULTS_ROOT / "node_results.csv"
@@ -71,6 +72,7 @@ nx.draw_networkx_edges(
 )
 
 
+# Draw the non-test nodes (in grey)
 nx.draw_networkx_nodes(
     G,
     pos,
@@ -81,7 +83,7 @@ nx.draw_networkx_nodes(
     alpha=0.4
 )
 
-
+#  Draw the test nodes (coloured per the rate at witch they were correctly classified)
 nx.draw_networkx_nodes(
     G,
     pos,
