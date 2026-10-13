@@ -1,14 +1,14 @@
 # pyright: reportAttributeAccessIssue=false
-#! The above is made to ignore the attibute access warning from the linter
+#! The above is made to ignore the attribute access warning from the linter
 #! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
-
-from src.dataset import load_planetoid
-from src.visualization import create_graph_layout
 
 import matplotlib.pyplot as plt
 import matplotlib as mpl
 import networkx as nx
 import pandas as pd
+
+from src.dataset import load_planetoid
+from src.visualization import create_graph_layout
 
 from src.config import (
     DATA_ROOT,
@@ -20,10 +20,13 @@ from src.config import (
 
 dataset, data = load_planetoid(DATA_ROOT, DATASETS["Cora"])
 
-node_results = pd.read_csv(
-    RESULTS_ROOT / "node_results.csv"
-)
-
+try:
+    node_results = pd.read_csv(
+        RESULTS_ROOT / "node_results.csv"
+    )
+except FileNotFoundError as e:
+    print(f"Failed to load node results:\n{e}")
+    exit(1)
 
 
 test_rows = node_results["split"] == "test"
