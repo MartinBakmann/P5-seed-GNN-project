@@ -1,24 +1,17 @@
-# Libs
-import gcn_seed_project.dataset as loaders
-
 # Own modules
-from gcn_seed_project.experiment import run_seed_experiment
-from gcn_seed_project.results import save_node_results
-from gcn_seed_project.consts import (
-      DATA_ROOT
-    , HIDDEN_CHANNELS
-    , DROPOUT
-    , LEARNING_RATE
-    , MAX_EPOCHS
-    , NUM_SEEDS
-    , RESULTS_ROOT
-    , DATASETS
+from gcn_seed_project import (
+    loaders,
+    save_node_results,
+    run_seed_experiment,
+    cfg
 )
 
+# Can still do this, for reference:
+# from gcn_seed_project.consts import NUM_SEEDS
 
 def main():
 
-    dataset, data = loaders.load_planetoid(DATA_ROOT, DATASETS["Cora"])
+    dataset, data = loaders.load_planetoid(cfg.DATA_ROOT, cfg.DATASETS["Cora"])
 
     print("=== Cora Dataset ===")
     print(f"Nodes: {data.num_nodes}")
@@ -36,25 +29,27 @@ def main():
     print(f"Validation nodes: {data.val_mask.sum().item()}")
     print(f"Test nodes: {data.test_mask.sum().item()}\n")
 
-    seeds = range(NUM_SEEDS)
+    seeds = range(cfg.NUM_SEEDS)
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
         data=data,
         seeds=seeds,
-        hidden_channels=HIDDEN_CHANNELS,
-        dropout=DROPOUT,
-        learning_rate=LEARNING_RATE,
-        max_epochs=MAX_EPOCHS
+        hidden_channels=cfg.HIDDEN_CHANNELS,
+        dropout=cfg.DROPOUT,
+        learning_rate=cfg.LEARNING_RATE,
+        max_epochs=cfg.MAX_EPOCHS
     )
 
     node_df = save_node_results(
         data=data,
         correct_counts=correct_counts,
         correct_rates=correct_rates,
-        path=RESULTS_ROOT / "node_results.csv"
+        path=cfg.RESULTS_ROOT / "node_results.csv"
     )
 
+
+    print()
     print("=== Results ===")
     for result in run_results:
         print(f"Seed: {result["seed"]} | Best Epoch: {result["best_epoch"]} | Acc: {result["val_accuracy"]:0.4f} | Test: {result["test_accuracy"]:0.4f}")
