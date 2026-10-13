@@ -1,6 +1,13 @@
+# pyright: reportAttributeAccessIssue=false
+#! The above is made to ignore the attibute access warning from the linter
+#! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
+
+# Libs
 from src.dataset import load_cora
 
-from src.model import GCN
+# Own modules
+from src.experiment import run_seed_experiment
+from src.results import save_node_results
 
 from src.config import (
     DATA_ROOT,
@@ -12,17 +19,6 @@ from src.config import (
     RESULTS_ROOT
 )
 
-from src.evaluation import predict, accuracy
-
-from src.seed import set_seed
-
-from src.training import train_model
-
-from src.experiment import run_seed_experiment
-
-from src.results import save_run_results, save_node_results
-
-import torch
 
 def main():
 

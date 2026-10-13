@@ -1,3 +1,7 @@
+# pyright: reportAttributeAccessIssue=false
+#! The above is made to ignore the attibute access warning from the linter
+#! It is okay to ignore this, because the libs generate class attributes dynamically at runtime
+
 from src.dataset import load_cora
 from src.visualization import create_graph_layout
 
