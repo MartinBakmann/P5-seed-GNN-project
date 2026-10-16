@@ -1,5 +1,4 @@
 import torch
-from rich import bar
 from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
     SpinnerColumn, TimeRemainingColumn
 
@@ -26,14 +25,15 @@ def run_seed_experiment(
 
     with Progress(
         TextColumn("[progress.description]{task.description}"),
+        MofNCompleteColumn(),
         SpinnerColumn(),
         BarColumn(),
-        MofNCompleteColumn(),
         TaskProgressColumn(),
         TimeRemainingColumn(elapsed_when_finished=True),
         transient=False,    # Enable to remove bar after finished
+        refresh_per_second=5  # Also sets rate for inner loop
     ) as progress:
-        task = progress.add_task("Training...", total=len(seeds))
+        task = progress.add_task("Training seed:", total=len(seeds))
 
         for seed in seeds:
             set_seed(seed)
