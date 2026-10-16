@@ -13,7 +13,7 @@ def predict(model: Module, data):
     return prediction
 
 
-def accuracy(predictions, labels, mask):
+def global_accuracy(predictions, labels, mask):
     # Use mask to only keep data from relevant nodes (training/validation/testing)
     selected_predictions = predictions[mask]
     selected_labels = labels[mask]
@@ -32,7 +32,7 @@ def conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
     y_true = labels[mask]
     y_pred = predictions[mask]
 
-    num_classes = labels.max().item() + 1
+    num_classes = int(labels.max().item() + 1)
 
     # Create a list of flat indexes. Turns a 2d coordinate into a single number, basically enumerating the coordinate
     flat_indices = y_true * num_classes + y_pred # base for the matrix. Each row is a true class, each column is a predicted class
@@ -43,14 +43,17 @@ def conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
     return confusion
 
 
-def precision():
-    pass
-
-def recall():
-    pass
-
-def specificity():
-    pass
-
-def f1():
-    pass
+# # TP / (TP + FP)
+# def precision():
+#     pass
+#
+# # TP + (TP + FN)
+# def recall():
+#     pass
+#
+# # TN / (TN + FP)
+# def specificity():
+#     pass
+#
+# def f1():
+#     pass

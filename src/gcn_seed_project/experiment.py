@@ -3,7 +3,7 @@ import torch
 from .model import GCN
 from .seed import set_seed
 from .training import train_model
-from .evaluation import predict, accuracy, conf_mat
+from .evaluation import predict, global_accuracy, conf_mat
 
 def run_seed_experiment(
     dataset,
@@ -45,19 +45,19 @@ def run_seed_experiment(
         predictions = predict(model, data)
 
         # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
-        train_acc = accuracy(
+        train_acc = global_accuracy(
             predictions,
             data.y,             # data.y is the correct classifications (labels)
             data.train_mask
         )
 
-        val_acc = accuracy(
+        val_acc = global_accuracy(
             predictions,
             data.y,
             data.val_mask
         )
 
-        test_acc = accuracy(
+        test_acc = global_accuracy(
             predictions,
             data.y,
             data.test_mask
