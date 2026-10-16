@@ -8,4 +8,5 @@ We can the aggregate these in whatever way later if we want.
         where you pool all TP, FP and FN scores from all classes, and then compute a global precision/recall.
         Using the global precision/recall to calculate an f1-score is mathematically equivalent to calculating the accuracy
 
-
+If we want to do things like One-vs-Rest (OvR) ROC / PR Curves, we need explicit prediction scores,
+not the locked `argmax`.

@@ -4,7 +4,7 @@ import torch
 from gcn_seed_project import (
     loaders,
     save_node_results,
-    save_model,
+    # save_model,
     run_seed_experiment,
     cfg
 )
@@ -34,7 +34,7 @@ def main():
 
     seeds = range(cfg.NUM_SEEDS)
 
-    run_results, correct_counts, correct_rates, best_model = run_seed_experiment(
+    run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
         data=data,
         seeds=seeds,
@@ -51,7 +51,7 @@ def main():
         path=cfg.RESULTS_ROOT / "node_results.csv"
     )
 
-    save_model(best_model, "best_model")
+    # save_model(best_model, "best_model") # just needed *a* model to test metrics calculations on
 
     print()
     print("=== Results ===")

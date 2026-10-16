@@ -42,18 +42,8 @@ def conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
 
     return confusion
 
+def multiple_conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
+    # given a a set of models/predictions, calculate the confusion matrices, and aggregate them in a [num_seeds,num_classes,num_classes] tensor
+    pass
 
-# # TP / (TP + FP)
-# def precision():
-#     pass
-#
-# # TP + (TP + FN)
-# def recall():
-#     pass
-#
-# # TN / (TN + FP)
-# def specificity():
-#     pass
-#
-# def f1():
-#     pass
+

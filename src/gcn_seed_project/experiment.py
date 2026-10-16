@@ -21,8 +21,8 @@ def run_seed_experiment(
         dtype=torch.int32
     )
 
-    best_model = None
-    best_acc = 0
+    # best_model = None
+    # best_acc = 0
 
     for seed in seeds:
         set_seed(seed)
@@ -83,11 +83,11 @@ def run_seed_experiment(
 
         run_results.append(run_result)
 
-        if best_acc < val_acc:
-            best_acc = val_acc
-            best_model = model
+        # if best_acc < val_acc:
+        #     best_acc = val_acc
+        #     best_model = model
 
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
 
-    return run_results, correct_counts, correct_rates, best_model
+    return run_results, correct_counts, correct_rates#, best_model
