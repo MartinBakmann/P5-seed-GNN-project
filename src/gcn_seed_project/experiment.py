@@ -3,12 +3,12 @@ import torch
 from .model import GCN
 from .seed import set_seed
 from .training import train_model
-from .evaluation import predict, accuracy
+from .evaluation import predict, accuracy, conf_mat
 
 def run_seed_experiment(
     dataset,
     data,
-    seeds,
+    seeds: range,       # Maybe update/delete typehint if relevant
     hidden_channels: int,
     dropout: float,
     learning_rate: float,
@@ -20,6 +20,9 @@ def run_seed_experiment(
         data.num_nodes,
         dtype=torch.int32
     )
+
+    best_model = None
+    best_acc = 0
 
     for seed in seeds:
         set_seed(seed)
@@ -44,7 +47,7 @@ def run_seed_experiment(
         # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
         train_acc = accuracy(
             predictions,
-            data.y,
+            data.y,             # data.y is the correct classifications (labels)
             data.train_mask
         )
 
@@ -65,6 +68,8 @@ def run_seed_experiment(
         correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
         # Correct_counts is a 2-tensor/matrix
 
+        val_confusion = conf_mat(predictions, data.y, data.val_mask)
+
         run_result = {
             "seed": seed,
             "best_epoch": training_result["best_epoch"],
@@ -72,12 +77,17 @@ def run_seed_experiment(
             "best_val_loss": training_result["best_val_loss"],
             "train_accuracy": train_acc,
             "val_accuracy": val_acc,
-            "test_accuracy": test_acc
+            "test_accuracy": test_acc,
+            "val_confusion": val_confusion
         }
 
         run_results.append(run_result)
 
+        if best_acc < val_acc:
+            best_acc = val_acc
+            best_model = model
+
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
 
-    return run_results, correct_counts, correct_rates
+    return run_results, correct_counts, correct_rates, best_model

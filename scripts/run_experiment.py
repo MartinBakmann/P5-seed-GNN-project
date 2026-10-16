@@ -1,7 +1,10 @@
 # Own modules
+import torch
+
 from gcn_seed_project import (
     loaders,
     save_node_results,
+    save_model,
     run_seed_experiment,
     cfg
 )
@@ -31,7 +34,7 @@ def main():
 
     seeds = range(cfg.NUM_SEEDS)
 
-    run_results, correct_counts, correct_rates = run_seed_experiment(
+    run_results, correct_counts, correct_rates, best_model = run_seed_experiment(
         dataset=dataset,
         data=data,
         seeds=seeds,
@@ -48,6 +51,7 @@ def main():
         path=cfg.RESULTS_ROOT / "node_results.csv"
     )
 
+    save_model(best_model, "best_model")
 
     print()
     print("=== Results ===")
@@ -64,6 +68,8 @@ def main():
 
     print(node_df.head())
     print(node_df.shape)
+
+    print(run_results[0]["val_confusion"])
 
 if __name__ == "__main__":
     main()
