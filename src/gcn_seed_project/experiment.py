@@ -1,4 +1,7 @@
 import torch
+from rich import bar
+from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
+    SpinnerColumn, TimeRemainingColumn
 
 from .model import GCN
 from .seed import set_seed
@@ -21,61 +24,74 @@ def run_seed_experiment(
         dtype=torch.int32
     )
 
-    for seed in seeds:
-        set_seed(seed)
-        print(f"Training on seed {seed}")
+    with Progress(
+        TextColumn("[progress.description]{task.description}"),
+        SpinnerColumn(),
+        BarColumn(),
+        MofNCompleteColumn(),
+        TaskProgressColumn(),
+        TimeRemainingColumn(elapsed_when_finished=True),
+        transient=False,    # Enable to remove bar after finished
+    ) as progress:
+        task = progress.add_task("Training...", total=len(seeds))
 
-        model = GCN(
-            in_channels = dataset.num_node_features,
-            hidden_channels = hidden_channels,
-            out_channels = dataset.num_classes,
-            dropout = dropout
-        )
+        for seed in seeds:
+            set_seed(seed)
+            # print(f"Training on seed {seed}")
 
-        training_result = train_model(
-            model,
-            data,
-            learning_rate=learning_rate,
-            max_epochs=max_epochs
-        )
+            model = GCN(
+                in_channels = dataset.num_node_features,
+                hidden_channels = hidden_channels,
+                out_channels = dataset.num_classes,
+                dropout = dropout
+            )
 
-        predictions = predict(model, data)
+            training_result = train_model(
+                model,
+                data,
+                learning_rate=learning_rate,
+                max_epochs=max_epochs
+            )
 
-        # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
-        train_acc = accuracy(
-            predictions,
-            data.y,
-            data.train_mask
-        )
+            predictions = predict(model, data)
 
-        val_acc = accuracy(
-            predictions,
-            data.y,
-            data.val_mask
-        )
+            # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
+            train_acc = accuracy(
+                predictions,
+                data.y,
+                data.train_mask
+            )
 
-        test_acc = accuracy(
-            predictions,
-            data.y,
-            data.test_mask
-        )
+            val_acc = accuracy(
+                predictions,
+                data.y,
+                data.val_mask
+            )
 
-        correct = predictions == data.y     # Which nodes were correctly classified
-        correct.int()
-        correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
-        # Correct_counts is a 2-tensor/matrix
+            test_acc = accuracy(
+                predictions,
+                data.y,
+                data.test_mask
+            )
 
-        run_result = {
-            "seed": seed,
-            "best_epoch": training_result["best_epoch"],
-            "best_train_loss": training_result["best_train_loss"],
-            "best_val_loss": training_result["best_val_loss"],
-            "train_accuracy": train_acc,
-            "val_accuracy": val_acc,
-            "test_accuracy": test_acc
-        }
+            correct = predictions == data.y     # Which nodes were correctly classified
+            correct.int()
+            correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
+            # Correct_counts is a 2-tensor/matrix
 
-        run_results.append(run_result)
+            run_result = {
+                "seed": seed,
+                "best_epoch": training_result["best_epoch"],
+                "best_train_loss": training_result["best_train_loss"],
+                "best_val_loss": training_result["best_val_loss"],
+                "train_accuracy": train_acc,
+                "val_accuracy": val_acc,
+                "test_accuracy": test_acc
+            }
+
+            run_results.append(run_result)
+
+            progress.update(task, advance=1)
 
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
