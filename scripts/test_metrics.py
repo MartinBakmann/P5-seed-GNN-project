@@ -34,6 +34,12 @@ def main():
         # F1: "harmonic mean" of precision and recall.
 
     for cls in range(dataset.num_classes):
+            # Python list slicing: [start:stop:step]. So, [cls:] = all elements starting from index cls.
+                # Defaults: start=0, stop=len, step=1
+            # Tensor slicing: Tensors are multidimensional, so each dimension gets its own start:stop:step numbers.
+                # [:2, 1:3] = [0:2:1, 1:3:1] for a 2nd-order tensor (a matrix)
+                # [cls, :] = [cls:len:1 , 1:len:1] = "take every entry(1:len:1) of the cls'th row(cls:len:1)"
+
         sum_row = cm[cls, :].sum()      # number of times this class actually occurred
         sum_col = cm[:, cls].sum()      # number of times this class was picked by the classifier
 
