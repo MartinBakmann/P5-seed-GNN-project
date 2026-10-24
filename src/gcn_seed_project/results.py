@@ -1,6 +1,10 @@
 import pandas as pd
 from pathlib import Path
 import numpy as np
+import torch
+from torch import nn
+
+from .consts import MODELS_ROOT
 
 def save_run_results(run_results, path):
     Path(path).parent.mkdir(
@@ -44,3 +48,10 @@ def save_node_results(
     node_df.to_csv(path, index=False)
 
     return node_df
+
+def save_model(model: nn.Module, name: str):
+    Path(MODELS_ROOT).mkdir(
+        parents=True,
+        exist_ok=True
+    )
+    torch.save(model.state_dict(), MODELS_ROOT / f"{name}.pt")
