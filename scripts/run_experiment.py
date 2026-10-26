@@ -1,6 +1,3 @@
-# Own modules
-import torch
-
 from gcn_seed_project import (
     loaders,
     save_node_results,
@@ -9,8 +6,6 @@ from gcn_seed_project import (
     cfg
 )
 
-# Can still do this, for reference:
-# from gcn_seed_project.consts import NUM_SEEDS
 
 def main():
 
@@ -32,7 +27,7 @@ def main():
     print(f"Validation nodes: {data.val_mask.sum().item()}")
     print(f"Test nodes: {data.test_mask.sum().item()}\n")
 
-    seeds = range(cfg.NUM_SEEDS)
+    seeds = range(cfg.LAYOUT_SEED, cfg.LAYOUT_SEED + cfg.NUM_SEEDS)
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
@@ -51,8 +46,6 @@ def main():
         path=cfg.RESULTS_ROOT / "node_results.csv"
     )
 
-    # save_model(best_model, "best_model") # just needed *a* model to test metrics calculations on
-
     print()
     print("=== Results ===")
     for result in run_results:
@@ -69,7 +62,7 @@ def main():
     print(node_df.head())
     print(node_df.shape)
 
-    print(run_results[0]["val_confusion"])
+    print(run_results[0]["confusion_matrix"])
 
 if __name__ == "__main__":
     main()

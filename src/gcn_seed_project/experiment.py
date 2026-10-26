@@ -1,6 +1,7 @@
 import torch
 
 from .model import GCN
+from .results import save_seed_result
 from .seed import set_seed
 from .training import train_model
 from .evaluation import predict, global_accuracy, conf_mat
@@ -68,7 +69,7 @@ def run_seed_experiment(
         correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
         # Correct_counts is a 2-tensor/matrix
 
-        val_confusion = conf_mat(predictions, data.y, data.val_mask)
+        val_confusion = conf_mat(predictions, data.y, data.test_mask)
 
         run_result = {
             "seed": seed,
@@ -78,7 +79,7 @@ def run_seed_experiment(
             "train_accuracy": train_acc,
             "val_accuracy": val_acc,
             "test_accuracy": test_acc,
-            "val_confusion": val_confusion
+            "confusion_matrix": val_confusion
         }
 
         run_results.append(run_result)
@@ -86,6 +87,8 @@ def run_seed_experiment(
         # if best_acc < val_acc:
         #     best_acc = val_acc
         #     best_model = model
+
+    save_seed_result({"results": run_results})
 
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
