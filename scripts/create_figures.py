@@ -6,6 +6,7 @@ import pandas as pd
 from gcn_seed_project import (
     loaders,
     create_graph_layout,
+    plot_degree_accuracy,
 
     cfg,
     PATHS
@@ -138,5 +139,7 @@ fig.savefig(
 )
 
 print(f"Figure saved to: {output_path}")
+
+plot_degree_accuracy()
 
 plt.show()
