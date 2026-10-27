@@ -7,7 +7,7 @@ from .experiment import run_seed_experiment
 from .results import save_node_results
 
 from .visualization import create_graph_layout
-
+from .diagrams import plot_degree_accuracy
 
 # Example of how to group things, if we feel like we want to do that
 HYPER = {
@@ -29,6 +29,7 @@ __all__ = [
     "run_seed_experiment",
     "save_node_results",
     "create_graph_layout",
+    "plot_degree_accuracy",
 
     "DATASETS",
 
