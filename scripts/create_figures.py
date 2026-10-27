@@ -7,11 +7,11 @@ from gcn_seed_project import (
     loaders,
     create_graph_layout,
 
-    DATASETS,
+    cfg,
     PATHS
 )
 
-dataset, data = loaders.load_planetoid(PATHS["data"], DATASETS["Cora"])
+dataset, data = loaders.load_planetoid(PATHS["data"], cfg.DATASETS["Cora"])
 
 try:
     node_results = pd.read_csv(
