@@ -78,38 +78,6 @@ def plot_accuracy_boxplot(
             metric.replace("_", " ").title()
         ]
 
-    # Handle dictionary: label -> accuracy values
-    elif isinstance(data, dict):
-
-        if not data:
-            raise ValueError("data cannot be an empty dictionary.")
-
-        labels = list(data.keys())
-
-        plot_data = list(data.values())
-
-    # Handle DataFrame
-    elif isinstance(data, pd.DataFrame):
-
-        if metric not in data.columns:
-            raise ValueError(
-                f"Metric '{metric}' not found in DataFrame columns."
-            )
-
-        plot_data = [
-            data[metric].tolist()
-        ]
-
-        labels = [
-            metric.replace("_", " ").title()
-        ]
-
-    else:
-        raise TypeError(
-            "data must be a list of run results, "
-            "a dictionary, or a pandas DataFrame."
-        )
-
     # ---------------------------------------------------------
     # 2. Validate accuracy values
     # ---------------------------------------------------------
