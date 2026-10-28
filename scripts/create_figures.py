@@ -6,8 +6,10 @@ import pandas as pd
 from gcn_seed_project import (
     loaders,
     create_graph_layout,
-    PATHS,
-    cfg
+    plot_degree_accuracy,
+
+    cfg,
+    PATHS
 )
 
 dataset, data = loaders.load_planetoid(PATHS["data"], cfg.DATASETS["Cora"])
@@ -137,5 +139,7 @@ fig.savefig(
 )
 
 print(f"Figure saved to: {output_path}")
+
+plot_degree_accuracy()
 
 plt.show()

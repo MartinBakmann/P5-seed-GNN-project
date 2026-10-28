@@ -6,6 +6,7 @@ from . import consts as cfg
 from .experiment import run_seed_experiment
 from .results import save_node_results, save_model
 
+from .diagrams import plot_degree_accuracy
 from .visualization import create_graph_layout, plot_accuracy_boxplot
 
 from .model import GCN
@@ -32,6 +33,7 @@ __all__ = [
     "run_seed_experiment",
     "save_node_results",
     "create_graph_layout",
+    "plot_degree_accuracy",
 
     "GCN",
 
