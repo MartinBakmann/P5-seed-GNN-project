@@ -4,10 +4,13 @@ from . import dataset as loaders
 from . import consts as cfg
 
 from .experiment import run_seed_experiment
-from .results import save_node_results
+from .results import save_node_results, save_model
 
-from .visualization import create_graph_layout
 from .diagrams import plot_degree_accuracy
+from .visualization import create_graph_layout, plot_accuracy_boxplot
+
+from .model import GCN
+
 
 # Example of how to group things, if we feel like we want to do that
 HYPER = {
@@ -21,6 +24,7 @@ PATHS = {
     "data": cfg.DATA_ROOT,
     "res": cfg.RESULTS_ROOT,
     "figs": cfg.FIGURES_ROOT,
+    "models": cfg.MODELS_ROOT,
 }
 
 # What is imported when using "all" (the '*'-character)
@@ -30,6 +34,8 @@ __all__ = [
     "save_node_results",
     "create_graph_layout",
     "plot_degree_accuracy",
+
+    "GCN",
 
     "DATASETS",
 
