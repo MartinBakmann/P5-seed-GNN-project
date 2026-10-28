@@ -13,12 +13,12 @@ def calculate_class_metrics_by_seed(results):
 
         if confusion_matrix.ndim != 2:
             raise ValueError(
-                f""
+                f"Confusion matrix for seed {seed} is not 2D"
             )
 
         if confusion_matrix.shape[0] != confusion_matrix.shape[1]:
             raise ValueError(
-                f""
+                f"Confusion matrix for seed {seed} is uneven"
             )
 
         num_classes = confusion_matrix.shape[0]

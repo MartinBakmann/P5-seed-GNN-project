@@ -12,10 +12,8 @@ class_metrics = calculate_class_metrics_by_seed(
     dictionary["results"]
 )
 
-# Vis alle resultater
 print(class_metrics)
 
-# Hent procenten for klasse 0 ved seed 1
 print(
-    class_metrics[1]["class0"]["correct_percentage"]
+    f"Seed: {cfg.LAYOUT_SEED} - {class_metrics[cfg.LAYOUT_SEED]["class0"]["correct_percentage"]}%"
 )
