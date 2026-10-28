@@ -6,6 +6,7 @@ import pandas as pd
 from gcn_seed_project import (
     loaders,
     create_graph_layout,
+    plot_accuracy_boxplot,
 
     DATASETS,
     PATHS

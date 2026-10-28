@@ -6,7 +6,7 @@ from . import consts as cfg
 from .experiment import run_seed_experiment
 from .results import save_node_results
 
-from .visualization import create_graph_layout
+from .visualization import create_graph_layout, plot_accuracy_boxplot
 
 
 # Example of how to group things, if we feel like we want to do that
