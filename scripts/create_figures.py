@@ -6,13 +6,11 @@ import pandas as pd
 from gcn_seed_project import (
     loaders,
     create_graph_layout,
-    plot_accuracy_boxplot,
-
-    DATASETS,
-    PATHS
+    PATHS,
+    cfg
 )
 
-dataset, data = loaders.load_planetoid(PATHS["data"], DATASETS["Cora"])
+dataset, data = loaders.load_planetoid(PATHS["data"], cfg.DATASETS["Cora"])
 
 try:
     node_results = pd.read_csv(
