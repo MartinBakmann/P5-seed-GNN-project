@@ -6,7 +6,7 @@ from . import consts as cfg
 from .experiment import run_seed_experiment
 from .results import save_node_results, save_model
 
-from .diagrams import plot_degree_accuracy
+from .diagrams import plot_degree_accuracy, plot_seed_class_heatmap
 from .visualization import create_graph_layout, plot_accuracy_boxplot
 
 from .model import GCN
