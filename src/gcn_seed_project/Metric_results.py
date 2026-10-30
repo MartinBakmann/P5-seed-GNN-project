@@ -12,3 +12,4 @@ def compute_general_metrics(predictions, data):
         "val_accuracy": accuracy(predictions, data.y, data.val_mask),
         "test_accuracy": accuracy(predictions, data.y, data.test_mask)
     }
+#fix name
