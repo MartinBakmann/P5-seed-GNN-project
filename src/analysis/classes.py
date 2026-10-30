@@ -30,7 +30,7 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
                 for metric_name, values in all_metrics.items()
                 if metric_name != "raw_counts"
             }
-            
+
             # Raw counts (nested dict[str, tensor])
             metrics_by_seed[seed][f"class{class_idx}"]["raw_counts"] = {
                 sub_key: (  # key
@@ -54,6 +54,11 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
 # Tensor slicing: Tensors are multidimensional, so each dimension gets its own start:stop:step numbers.
     # [:2, 1:3] = [0:2:1, 1:3:1] for a 2nd-order tensor (a matrix)
     # [cls, :] = [cls:len:1 , 1:len:1] = "take every entry(1:len:1) of the cls'th row(cls:len:1)"
+# Note on metrics (from Lecture 7 slides):
+    # Precision: how many of the items the model predicted as class3 were actually class3
+    # Recall (Sensitivity): how many of the actual class3 instances in the dataset the model managed to find
+    # Specificity: When the true class is some other class, how often does the classifier pick some other class (doesn't matter if the other class is correct)
+    # F1: "harmonic mean" of precision and recall.
 def calculate_class_metrics(cm: Tensor) -> dict[str, Tensor | dict[str, Tensor]]:
     sum_cm = cm.sum()
 
