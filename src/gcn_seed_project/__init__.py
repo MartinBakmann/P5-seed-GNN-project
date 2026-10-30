@@ -28,6 +28,7 @@ __all__ = [
     "save_node_results",
     "create_graph_layout",
     "plot_degree_accuracy",
+    "plot_seed_class_heatmap",
 
     "GCN",
 

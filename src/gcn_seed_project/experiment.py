@@ -43,7 +43,7 @@ def run_seed_experiment(
             max_epochs=max_epochs
         )
 
-        predictions = predict(model, data)
+        _, predictions = predict(model, data)  # ignore raw scores
 
         # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
         train_acc = global_accuracy(
