@@ -1,1 +1,2 @@
 from .degree_accuracy import plot_degree_accuracy
+from .seed_class_heatmap import plot_seed_class_heatmap
