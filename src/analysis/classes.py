@@ -19,12 +19,32 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
         if confusion_matrix.shape[0] != confusion_matrix.shape[1]:
             raise ValueError(f"Confusion matrix for seed {seed} is uneven")
 
+        all_metrics = calculate_class_metrics(confusion_matrix)
+
         num_classes = confusion_matrix.shape[0]
         metrics_by_seed[seed] = {}
-
         for class_idx in range(num_classes):
-            metrics_by_seed[seed][f"class{class_idx}"] =\
-                calculate_class_metrics(confusion_matrix, class_idx)
+            # Regular matrics (directly-stored tensors)
+            metrics_by_seed[seed][f"class{class_idx}"] = {
+                metric_name: values[class_idx]
+                for metric_name, values in all_metrics.items()
+                if metric_name != "raw_counts"
+            }
+            
+            # Raw counts (nested dict[str, tensor])
+            metrics_by_seed[seed][f"class{class_idx}"]["raw_counts"] = {
+                sub_key: (  # key
+                    sub_val[class_idx] # Get the value from the tensor
+                    if isinstance(sub_val, Tensor) and sub_val.ndim > 0  # Sanity (because sum_cm is not a tensor)
+                    else sub_val
+                )
+                for sub_key, sub_val in all_metrics["raw_counts"].items()
+            }
+
+        # Old
+        # for class_idx in range(num_classes):
+        #     metrics_by_seed[seed][f"class{class_idx}"] =\
+        #         calculate_class_metrics(confusion_matrix, class_idx)
 
     return metrics_by_seed
 
@@ -34,17 +54,22 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
 # Tensor slicing: Tensors are multidimensional, so each dimension gets its own start:stop:step numbers.
     # [:2, 1:3] = [0:2:1, 1:3:1] for a 2nd-order tensor (a matrix)
     # [cls, :] = [cls:len:1 , 1:len:1] = "take every entry(1:len:1) of the cls'th row(cls:len:1)"
-def calculate_class_metrics(cm: Tensor, cls) -> dict[str, Any]:
+def calculate_class_metrics(cm: Tensor) -> dict[str, Tensor | dict[str, Tensor]]:
     sum_cm = cm.sum()
 
-    sum_row = cm[cls, :].sum()      # number of times this class actually occurred
-    sum_col = cm[:, cls].sum()      # number of times this class was picked by the classifier
+    # Shape: [num_classes]
+    sum_row = cm.sum(dim=1)      # number of times this class actually occurred
+    sum_col = cm.sum(dim=0)      # number of times this class was picked by the classifier
 
-    tp = cm[cls, cls]       # true positive: model classified correctly
+    #Shape: [num_classes]
+    tp = cm.diag()   # cm[cls, cls]       # true positive: model classified correctly
     tn = sum_cm - sum_row - sum_col + tp    # model correctly identified that the node was some other class
     fn = sum_row - tp       # model guessed some other class, when it should have guessed this class
     fp = sum_col - tp       # model guessed this class, when it should have guessed some other class
 
+    # Vectorized (doing once on the entire matrix at once,
+        # so we do not pass the same matrix to the same function
+        # over and over again)
     precision = tp / (tp + fp)
     recall = tp / (tp + fn)
     cls_acc = (tp + tn) / (tp + tn + fp + fn)#; total_cm_acc += cls_acc
@@ -55,7 +80,7 @@ def calculate_class_metrics(cm: Tensor, cls) -> dict[str, Any]:
         "precision": precision,
         "recall": recall,           # Previously "correct_percentage"
         "f1": f1,
-        "cls_acc": cls_acc,
+        "accuracy": cls_acc,
         "specificity": specificity,
         "correct_count": tp,
         "total_count": sum_row,
@@ -67,5 +92,5 @@ def calculate_class_metrics(cm: Tensor, cls) -> dict[str, Any]:
             "sum_cm": sum_cm,
             "sum_row": sum_row,
             "sum_col": sum_col
-        }
+        },
     }

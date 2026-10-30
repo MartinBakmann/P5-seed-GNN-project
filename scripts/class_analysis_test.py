@@ -32,3 +32,6 @@ for metric in metrics:
     print(
         f"Seed {cfg.LAYOUT_SEED} {metric}: {class_metrics[cfg.LAYOUT_SEED]["class0"][f"{metric}"]}"
     )
+    # break
+
+print(class_metrics)
