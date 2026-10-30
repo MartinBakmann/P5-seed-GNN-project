@@ -1,8 +1,6 @@
-import matplotlib.pyplot as plt
 import pandas as pd
-
+import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
-
 from torch_geometric.utils import degree
 
 from .. import consts as cfg

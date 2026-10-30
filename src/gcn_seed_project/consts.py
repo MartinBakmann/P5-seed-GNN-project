@@ -18,6 +18,7 @@ DATASETS = {        # Useful, because not all datasets use the same API
 HIDDEN_CHANNELS = 32
 DROPOUT = 0.5
 LEARNING_RATE = 0.01
+LAYERS = 2
 
 MAX_EPOCHS = 1000
 NUM_SEEDS = 50
@@ -25,3 +26,11 @@ NUM_SEEDS = 50
 LAYOUT_SEED = 42
 
 DEGREE_ACCURACY_SPLIT = "test"
+
+HYPER = {
+    "lr": LEARNING_RATE,
+    "dropout": DROPOUT,
+    "hidden_channels": HIDDEN_CHANNELS,
+    "max_epochs": MAX_EPOCHS,
+    "layers": LAYERS
+}

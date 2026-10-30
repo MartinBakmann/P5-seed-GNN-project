@@ -5,6 +5,7 @@ from .results import save_seed_result
 from .seed import set_seed
 from .training import train_model
 from .evaluation import predict, global_accuracy, conf_mat
+from .consts import HYPER
 
 def run_seed_experiment(
     dataset,
@@ -13,7 +14,8 @@ def run_seed_experiment(
     hidden_channels: int,
     dropout: float,
     learning_rate: float,
-    max_epochs: int
+    max_epochs: int,
+    layers: int
 ):
     run_results = []
 
@@ -21,9 +23,6 @@ def run_seed_experiment(
         data.num_nodes,
         dtype=torch.int32
     )
-
-    # best_model = None
-    # best_acc = 0
 
     for seed in seeds:
         set_seed(seed)
@@ -33,7 +32,8 @@ def run_seed_experiment(
             in_channels = dataset.num_node_features,
             hidden_channels = hidden_channels,
             out_channels = dataset.num_classes,
-            dropout = dropout
+            dropout = dropout,
+            layers = layers
         )
 
         training_result = train_model(
@@ -84,11 +84,10 @@ def run_seed_experiment(
 
         run_results.append(run_result)
 
-        # if best_acc < val_acc:
-        #     best_acc = val_acc
-        #     best_model = model
-
-    save_seed_result({"results": run_results})
+    save_seed_result({
+        "hyperparameters": HYPER,
+        "results": run_results
+    })
 
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)

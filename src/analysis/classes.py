@@ -1,7 +1,8 @@
+from typing import Dict, Any
 import torch
 
 
-def calculate_class_metrics_by_seed(results):
+def calculate_class_metrics_by_seed(results: Dict[Any, Any]):
 
     metrics_by_seed = {}
 

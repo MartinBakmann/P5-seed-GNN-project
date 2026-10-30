@@ -13,12 +13,6 @@ from .model import GCN
 
 
 # Example of how to group things, if we feel like we want to do that
-HYPER = {
-    "lr": cfg.LEARNING_RATE,
-    "dropout": cfg.DROPOUT,
-    "hidden_channels": cfg.HIDDEN_CHANNELS,
-    "max_epochs": cfg.MAX_EPOCHS,
-}
 
 PATHS = {
     "data": cfg.DATA_ROOT,

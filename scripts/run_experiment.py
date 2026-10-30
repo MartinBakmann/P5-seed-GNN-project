@@ -27,6 +27,10 @@ def main():
     print(f"Validation nodes: {data.val_mask.sum().item()}")
     print(f"Test nodes: {data.test_mask.sum().item()}\n")
 
+    print("=== Hyperparameters ===")
+    print(cfg.HYPER)
+    print()
+
     seeds = range(cfg.LAYOUT_SEED, cfg.LAYOUT_SEED + cfg.NUM_SEEDS)
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
@@ -36,7 +40,8 @@ def main():
         hidden_channels=cfg.HIDDEN_CHANNELS,
         dropout=cfg.DROPOUT,
         learning_rate=cfg.LEARNING_RATE,
-        max_epochs=cfg.MAX_EPOCHS
+        max_epochs=cfg.MAX_EPOCHS,
+        layers=cfg.LAYERS,
     )
 
     node_df = save_node_results(
