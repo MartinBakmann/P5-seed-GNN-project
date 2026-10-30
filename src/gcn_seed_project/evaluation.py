@@ -10,7 +10,7 @@ def predict(model: Module, data):
         output = model(data.x, data.edge_index)
         prediction = torch.argmax(output, dim=1)    # For each prediction vector, pick the "most confident" guess
 
-    return prediction
+    return output, prediction
 
 
 def global_accuracy(predictions, labels, mask):

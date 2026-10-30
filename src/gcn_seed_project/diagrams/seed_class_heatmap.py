@@ -1,14 +1,14 @@
 import matplotlib.pyplot as plt
 
 
-def plot_seed_class_heatmap(metrics_by_seed):
+def plot_seed_class_heatmap(metrics_by_seed, metric: str):
 
     seeds = list(metrics_by_seed.keys())
     classes = list(metrics_by_seed[seeds[0]].keys())
 
     percentages = [ # Cool way of doing nested array looping
         [
-            metrics_by_seed[seed][class_name]["correct_percentage"]
+            metrics_by_seed[seed][class_name][f"{metric}"]
             for class_name in classes 
         ]
         for seed in seeds
@@ -20,7 +20,7 @@ def plot_seed_class_heatmap(metrics_by_seed):
         percentages, # The data the image is created on
         cmap="RdYlGn", # The color map Rd = Red, Yl = Yellow, Gn = Green, RdYlGn = RedYellowGreen
         vmin=0, # Min value since percentages
-        vmax=100, # Max value since percentages
+        vmax=1, # Max value since percentages
         aspect="auto" # Shape of the cells
     )
 
@@ -42,7 +42,7 @@ def plot_seed_class_heatmap(metrics_by_seed):
 
     ax.set_xlabel("Class") # Main x-axis name
     ax.set_ylabel("Seed") # Main y-axis name
-    ax.set_title("Class Accuracy Across Seeds") # Title
+    ax.set_title(f"Per-class {metric} Across Seeds") # Title
 
     fig.colorbar(heatmap, ax=ax) # Colorbar on the right side
 
