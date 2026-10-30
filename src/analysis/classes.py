@@ -53,7 +53,7 @@ def calculate_class_metrics(cm: Tensor, cls) -> dict[str, Any]:
 
     return {
         "precision": precision,
-        "recall": recall,
+        "recall": recall,           # Previously "correct_percentage"
         "f1": f1,
         "cls_acc": cls_acc,
         "specificity": specificity,

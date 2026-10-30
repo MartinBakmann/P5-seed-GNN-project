@@ -29,7 +29,6 @@ for metric in metrics:
     )
     plt.show() # Shows the heatmap
 
-    # Print first entry's recall ("correct_percentage")
     print(
         f"Seed {cfg.LAYOUT_SEED} {metric}: {class_metrics[cfg.LAYOUT_SEED]["class0"][f"{metric}"]}"
     )
