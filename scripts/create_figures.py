@@ -5,14 +5,14 @@ import pandas as pd
 
 from training import loaders
 from diagrams import create_graph_layout, plot_degree_accuracy
-from test import cfg
+from envs import consts
 
 
-dataset, data = loaders.load_planetoid(cfg.PATHS["data"], cfg.DATASETS["Cora"])
+dataset, data = loaders.load_planetoid(consts.DATA_ROOT, consts.DATASETS["Cora"])
 
 try:
     node_results = pd.read_csv(
-        cfg.PATHS["res"] / "node_results.csv"
+        consts.RESULTS_ROOT / "node_results.csv"
     )
 except FileNotFoundError as e:
     print(f"Failed to load node results:\n{e}")
@@ -39,22 +39,9 @@ non_test_nodes = node_results.loc[
     "node_id"
 ].tolist()
 
+G, pos = create_graph_layout(data, seed=42, k=0.15, compression=1.8)
 
-
-G, pos = create_graph_layout(
-    data,
-    seed=42,
-    k=0.15,
-    iterations=100,
-    compression=1.8
-)
-
-
-
-fig, ax = plt.subplots(
-    figsize=(12, 10)
-)
-
+fig, ax = plt.subplots(figsize=(12, 10))
 
 nx.draw_networkx_edges(
     G,
@@ -63,7 +50,6 @@ nx.draw_networkx_edges(
     width=0.2,
     alpha=0.10
 )
-
 
 # Draw the non-test nodes (in grey)
 nx.draw_networkx_nodes(
@@ -90,16 +76,9 @@ nx.draw_networkx_nodes(
 )
 
 
-norm = mpl.colors.Normalize(
-    vmin=0.0,
-    vmax=1.0
-)
+norm = mpl.colors.Normalize(vmin=0.0, vmax=1.0)
 
-sm = mpl.cm.ScalarMappable(
-    norm=norm,
-    cmap=plt.cm.RdYlGn
-)
-
+sm = mpl.cm.ScalarMappable(norm=norm, cmap=plt.cm.RdYlGn)
 
 colorbar = fig.colorbar(
     sm,
@@ -108,34 +87,19 @@ colorbar = fig.colorbar(
     pad=0.02
 )
 
-colorbar.set_label(
-    "Proportion of runs classified correctly"
-)
-
-
-ax.set_title(
-    "Cora Test-Node Classification Stability Across Seeds"
-)
-
+colorbar.set_label("Proportion of runs classified correctly")
+ax.set_title("Cora Test-Node Classification Stability Across Seeds")
 ax.set_axis_off()
 
 plt.tight_layout()
 
 
-cfg.PATHS["figs"].mkdir(
-    parents=True,
-    exist_ok=True
-)
+consts.FIGURES_ROOT.mkdir(parents=True, exist_ok=True)
+output_path = consts.FIGURES_ROOT / "cora_node_stability.pdf"
 
-output_path = cfg.PATHS["figs"] / "cora_node_stability.pdf"
-
-fig.savefig(
-    output_path,
-    bbox_inches="tight"
-)
-
+fig.savefig(output_path, bbox_inches="tight")
 print(f"Figure saved to: {output_path}")
 
-plot_degree_accuracy()
 
+plot_degree_accuracy()
 plt.show()

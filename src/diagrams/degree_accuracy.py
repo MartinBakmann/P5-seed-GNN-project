@@ -1,21 +1,22 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
+from pandas import DataFrame
 from torch_geometric.utils import degree
 
-from .. import consts as cfg
-from ..training.dataset import load_planetoid
+from envs import consts
+from training.dataset import load_planetoid
 
 def plot_degree_accuracy():
-    _, data = load_planetoid(cfg.DATA_ROOT, cfg.DATASETS["Cora"])
+    _, data = load_planetoid(consts.DATA_ROOT, consts.DATASETS["Cora"])
 
-    results_path = cfg.RESULTS_ROOT / "node_results.csv"
+    results_path = consts.RESULTS_ROOT / "node_results.csv"
     if not results_path.exists():
         raise FileNotFoundError(
             f"No node results found at {results_path}. Run scripts/run_experiment.py first."
         )
 
-    node_results = pd.read_csv(results_path)
+    node_results: DataFrame = pd.read_csv(results_path)
 
     # Cora's edge_index stores both directions of every edge, so counting
     # source occurrences gives each node's number of neighbours.
@@ -26,7 +27,7 @@ def plot_degree_accuracy():
 
     node_results["degree"] = node_degrees[node_results["node_id"]]
 
-    split_rows = node_results["split"] == cfg.DEGREE_ACCURACY_SPLIT
+    split_rows = node_results["split"] == consts.DEGREE_ACCURACY_SPLIT
     degree_accuracy = (
         node_results.loc[split_rows]
         .groupby("degree")["correct_rate"]
@@ -46,7 +47,7 @@ def plot_degree_accuracy():
     ax.set_xlabel("Node degree (number of neighbours)")
     ax.set_ylabel("Average per-node accuracy across seeds")
     ax.set_title(
-        f"Cora {cfg.DEGREE_ACCURACY_SPLIT.capitalize()}-Node Accuracy by Degree"
+        f"Cora {consts.DEGREE_ACCURACY_SPLIT.capitalize()}-Node Accuracy by Degree"
     )
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.set_ylim(bottom=0.0)

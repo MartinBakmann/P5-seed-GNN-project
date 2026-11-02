@@ -1,21 +1,18 @@
 import torch
 
+from envs import ExperimentConfig
 from .model import GCN
 from .results import save_seed_result
 from .set_seed import set_seed
 from .train_model import train_model
 from .evaluation import predict, global_accuracy, conf_mat
-from ..consts import HYPER
+
 
 def run_seed_experiment(
     dataset,
     data,
     seeds: range,       # Maybe update/delete typehint if relevant
-    hidden_channels: int,
-    dropout: float,
-    learning_rate: float,
-    max_epochs: int,
-    layers: int
+    cfg: ExperimentConfig
 ):
     run_results = []
 
@@ -30,17 +27,17 @@ def run_seed_experiment(
 
         model = GCN(
             in_channels = dataset.num_node_features,
-            hidden_channels = hidden_channels,
+            hidden_channels = cfg.hidden_channels,
             out_channels = dataset.num_classes,
-            dropout = dropout,
-            layers = layers
+            dropout = cfg.dropout,
+            layers = cfg.layers
         )
 
         training_result = train_model(
             model,
             data,
-            learning_rate=learning_rate,
-            max_epochs=max_epochs
+            learning_rate=cfg.learning_rate,
+            max_epochs=cfg.max_epochs
         )
 
         _, predictions = predict(model, data)  # ignore raw scores
@@ -85,7 +82,7 @@ def run_seed_experiment(
         run_results.append(run_result)
 
     save_seed_result({
-        "hyperparameters": HYPER,
+        "hyperparameters": cfg.to_dict(),
         "results": run_results
     })
 
