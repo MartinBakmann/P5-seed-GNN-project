@@ -41,9 +41,3 @@ def conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
     confusion = torch.bincount(flat_indices, minlength=num_classes**2).reshape(num_classes, num_classes)
 
     return confusion
-
-def multiple_conf_mat(predictions: Tensor, labels: Tensor, mask: Tensor):
-    # given a a set of models/predictions, calculate the confusion matrices, and aggregate them in a [num_seeds,num_classes,num_classes] tensor
-    pass
-
-

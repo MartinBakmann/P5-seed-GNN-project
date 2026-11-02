@@ -1,7 +1,7 @@
 from pathlib import Path
 
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]  # Get the second parent (project root)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 RESULTS_ROOT = PROJECT_ROOT / "results"
 FIGURES_ROOT = PROJECT_ROOT / "figures"
@@ -15,10 +15,17 @@ DATASETS = {        # Useful, because not all datasets use the same API
     "other dataset": "APi name thing"
 }
 
+PATHS = {
+    "data": DATA_ROOT,
+    "res": RESULTS_ROOT,
+    "figs": FIGURES_ROOT,
+    "models": MODELS_ROOT,
+}
+
 HIDDEN_CHANNELS = 32
 DROPOUT = 0.5
 LEARNING_RATE = 0.01
-LAYERS = 2
+LAYERS = 3
 
 MAX_EPOCHS = 1000
 NUM_SEEDS = 50

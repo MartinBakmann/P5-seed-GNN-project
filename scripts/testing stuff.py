@@ -1,5 +1,5 @@
 import torch
-from gcn_seed_project import cfg
+from test import cons
 
 dictionary = torch.load(cfg.RESULTS_ROOT / "baseline/results_2026-10-28.pt")
 print("All results:")

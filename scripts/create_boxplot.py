@@ -1,7 +1,7 @@
 import torch
-import matplotlib.pyplot as plt
 
-from gcn_seed_project import plot_accuracy_boxplot, cfg
+from test import cfg
+from diagrams import plot_accuracy_boxplot
 
 data = torch.load(cfg.RESULTS_ROOT / "baseline/results_2026-10-28.pt")
 

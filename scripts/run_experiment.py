@@ -1,7 +1,6 @@
-from gcn_seed_project import (
+from training import (
     loaders,
     save_node_results,
-    # save_model,
     run_seed_experiment,
     cfg
 )

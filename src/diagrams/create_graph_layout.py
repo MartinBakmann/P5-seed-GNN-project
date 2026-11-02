@@ -36,11 +36,3 @@ def create_graph_layout(
         ])
 
     return G, pos
-
-def plot_node_correctness(
-    data,
-    node_results,
-    pos,
-    output_path
-):
-    ...

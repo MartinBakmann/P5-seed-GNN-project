@@ -3,20 +3,16 @@ import matplotlib as mpl
 import networkx as nx
 import pandas as pd
 
-from gcn_seed_project import (
-    loaders,
-    create_graph_layout,
-    plot_degree_accuracy,
+from training import loaders
+from diagrams import create_graph_layout, plot_degree_accuracy
+from test import cfg
 
-    cfg,
-    PATHS
-)
 
-dataset, data = loaders.load_planetoid(PATHS["data"], cfg.DATASETS["Cora"])
+dataset, data = loaders.load_planetoid(cfg.PATHS["data"], cfg.DATASETS["Cora"])
 
 try:
     node_results = pd.read_csv(
-        PATHS["res"] / "node_results.csv"
+        cfg.PATHS["res"] / "node_results.csv"
     )
 except FileNotFoundError as e:
     print(f"Failed to load node results:\n{e}")
@@ -126,12 +122,12 @@ ax.set_axis_off()
 plt.tight_layout()
 
 
-PATHS["figs"].mkdir(
+cfg.PATHS["figs"].mkdir(
     parents=True,
     exist_ok=True
 )
 
-output_path = PATHS["figs"] / "cora_node_stability.pdf"
+output_path = cfg.PATHS["figs"] / "cora_node_stability.pdf"
 
 fig.savefig(
     output_path,

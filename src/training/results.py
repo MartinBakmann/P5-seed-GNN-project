@@ -1,14 +1,13 @@
 import datetime
 import time
 from typing import Dict, Any
-
 import pandas as pd
 from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
 
-from .consts import MODELS_ROOT, RESULTS_ROOT
+from ..consts import MODELS_ROOT, RESULTS_ROOT
 
 
 def save_run_results(run_results, path):

@@ -4,7 +4,7 @@ from matplotlib.ticker import MaxNLocator
 from torch_geometric.utils import degree
 
 from .. import consts as cfg
-from ..dataset import load_planetoid
+from ..training.dataset import load_planetoid
 
 def plot_degree_accuracy():
     _, data = load_planetoid(cfg.DATA_ROOT, cfg.DATASETS["Cora"])

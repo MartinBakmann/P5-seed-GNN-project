@@ -2,10 +2,10 @@ import torch
 
 from .model import GCN
 from .results import save_seed_result
-from .seed import set_seed
-from .training import train_model
+from .set_seed import set_seed
+from .train_model import train_model
 from .evaluation import predict, global_accuracy, conf_mat
-from .consts import HYPER
+from ..consts import HYPER
 
 def run_seed_experiment(
     dataset,
