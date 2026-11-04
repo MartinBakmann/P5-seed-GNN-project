@@ -1,0 +1,16 @@
+from dataclasses import dataclass, asdict
+
+# Frozen: Once instantiated you cannot modify values
+@dataclass(frozen=True)
+class ExperimentConfig:
+    hidden_channels: int = 32
+    layers: int = 2
+    dropout: float = 0.2
+
+    learning_rate: float = 0.001
+    max_epochs: int = 50
+
+    num_seeds: int = 50
+
+    def to_dict(self) -> dict:
+        return asdict(self)

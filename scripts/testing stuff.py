@@ -1,7 +1,7 @@
 import torch
-from gcn_seed_project import cfg
+from envs.consts import RESULTS_ROOT
 
-dictionary = torch.load(cfg.RESULTS_ROOT / "baseline/results_2026-10-28.pt")
+dictionary = torch.load(RESULTS_ROOT / "baseline/results_2026-10-28.pt")
 print("All results:")
 print(dictionary)
 
