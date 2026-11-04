@@ -15,14 +15,14 @@ def plot_seed_class_heatmap(metrics_by_seed: dict[str, Any], metric: str):
         for seed in seeds
     ]
 
-    fig, ax = plt.subplots() 
+    fig, ax = plt.subplots()
 
     heatmap = ax.imshow( # Creates an image
         percentages, # The data the image is created on
         cmap="RdYlGn", # The colour map Rd = Red, Yl = Yellow, Gn = Green, RdYlGn = RedYellowGreen
         # vmin=0, vmax=1,  # for general things
-        vmin=min(min(row) for row in percentages),    # For comparisons within the same plot
-        vmax=max(max(row) for row in percentages),        # Makes differences more obvious
+        vmin=min(min(row) for row in percentages),      # For comparisons within the same plot
+        vmax=max(max(row) for row in percentages),      # Makes differences more obvious
         aspect="auto" # Shape of the cells
     )
 
