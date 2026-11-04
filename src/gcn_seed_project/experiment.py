@@ -79,7 +79,8 @@ def run_seed_experiment(
             "train_accuracy": train_acc,
             "val_accuracy": val_acc,
             "test_accuracy": test_acc,
-            "confusion_matrix": val_confusion
+            "confusion_matrix": val_confusion,
+            "predictions": predictions.cpu()
         }
 
         run_results.append(run_result)

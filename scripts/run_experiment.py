@@ -31,7 +31,11 @@ def main():
     print(cfg.HYPER)
     print()
 
+<<<<<<< Updated upstream
     seeds = range(cfg.LAYOUT_SEED, cfg.LAYOUT_SEED + cfg.NUM_SEEDS)
+=======
+    seeds = range(consts.LAYOUT_SEED, consts.LAYOUT_SEED + cfg.num_seeds + 15)
+>>>>>>> Stashed changes
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
