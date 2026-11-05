@@ -3,6 +3,8 @@
 import torch
 import torch.nn as nn
 import copy
+from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
+    SpinnerColumn, TimeRemainingColumn
 
 
 def train_model(
@@ -24,53 +26,66 @@ def train_model(
         lr=learning_rate
     )
 
-    for epoch in range(max_epochs):
+    with Progress(
+        TextColumn("[progress.description]{task.description}"),
+        MofNCompleteColumn(),
+        SpinnerColumn(),
+        BarColumn(),
+        TaskProgressColumn(),
+        TimeRemainingColumn(elapsed_when_finished=True),
+        transient=True,
+    ) as progress:
+        task = progress.add_task("[blue]Epoch:", total=max_epochs)
 
-        # ----- Training -----
-        model.train()
+        for epoch in range(max_epochs):
 
-        optimizer.zero_grad()
+            # ----- Training -----
+            model.train()
 
-        prediction = model(
-            data.x,
-            data.edge_index
-        )
+            optimizer.zero_grad()
 
-        current_loss = loss_function(
-            prediction[data.train_mask],
-            data.y[data.train_mask]
-        )
-
-        current_loss.backward()
-
-        optimizer.step()
-
-
-        # ----- Validation -----
-        model.eval()
-
-        with torch.no_grad():
-            validation_output = model(
+            prediction = model(
                 data.x,
                 data.edge_index
             )
 
-            val_loss = loss_function(
-                validation_output[data.val_mask],
-                data.y[data.val_mask]
+            current_loss = loss_function(
+                prediction[data.train_mask],
+                data.y[data.train_mask]
             )
 
-            val_loss_value = val_loss.item()
+            current_loss.backward()
 
-            if val_loss_value < best_val_loss:
+            optimizer.step()
 
-                best_model_state = copy.deepcopy(
-                    model.state_dict()
+
+            # ----- Validation -----
+            model.eval()
+
+            with torch.no_grad():
+                validation_output = model(
+                    data.x,
+                    data.edge_index
                 )
 
-                best_val_loss = val_loss_value
-                best_train_loss = current_loss.item()
-                best_epoch = epoch
+                val_loss = loss_function(
+                    validation_output[data.val_mask],
+                    data.y[data.val_mask]
+                )
+
+                val_loss_value = val_loss.item()
+
+                if val_loss_value < best_val_loss:
+
+                    best_model_state = copy.deepcopy(
+                        model.state_dict()
+                    )
+
+                    best_val_loss = val_loss_value
+                    best_train_loss = current_loss.item()
+                    best_epoch = epoch
+
+            progress.update(task, advance=1)
 
     # torch is mad, because Mapping and dict are different. It des not really matter, it works regardless (hence the warning suppresion at the top)
     model.load_state_dict(best_model_state) # When done with training, load the best weights. These weights are the ones used during evaluations.

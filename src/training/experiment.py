@@ -1,4 +1,6 @@
 import torch
+from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
+    SpinnerColumn, TimeRemainingColumn
 
 from envs import ExperimentConfig
 from .model import GCN
@@ -21,9 +23,21 @@ def run_seed_experiment(
         dtype=torch.int32
     )
 
-    for seed in seeds:
-        set_seed(seed)
-        print(f"Training on seed {seed}")
+    with Progress(
+        TextColumn("[progress.description]{task.description}"),
+        MofNCompleteColumn(),
+        SpinnerColumn(),
+        BarColumn(),
+        TaskProgressColumn(),
+        TimeRemainingColumn(elapsed_when_finished=True),
+        transient=False,    # Enable to remove bar after finished
+        refresh_per_second=5  # Also sets rate for inner loop
+    ) as progress:
+        task = progress.add_task("Training seed:", total=len(seeds))
+
+        for seed in seeds:
+            set_seed(seed)
+            # print(f"Training on seed {seed}")
 
         model = GCN(
             in_channels = dataset.num_node_features,
@@ -80,6 +94,7 @@ def run_seed_experiment(
         }
 
         run_results.append(run_result)
+        progress.update(task, advance=1)
 
     save_seed_result({
         "hyperparameters": cfg.to_dict(),
@@ -89,4 +104,4 @@ def run_seed_experiment(
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
 
-    return run_results, correct_counts, correct_rates#, best_model
+    return run_results, correct_counts, correct_rates
