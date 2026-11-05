@@ -27,12 +27,12 @@ def train_model(
     )
 
     with Progress(
-        TextColumn("[progress.description]{task.description}"),
-        MofNCompleteColumn(),
-        SpinnerColumn(),
-        BarColumn(),
-        TaskProgressColumn(),
-        TimeRemainingColumn(elapsed_when_finished=True),
+        TextColumn("[progress.description]{task.description}"),# type: ignore
+        MofNCompleteColumn(),       # type: ignore
+        SpinnerColumn(),            # type: ignore
+        BarColumn(),                # type: ignore
+        TaskProgressColumn(),       # type: ignore
+        TimeRemainingColumn(elapsed_when_finished=True),    # type: ignore
         transient=True,
     ) as progress:
         task = progress.add_task("[blue]Epoch:", total=max_epochs)

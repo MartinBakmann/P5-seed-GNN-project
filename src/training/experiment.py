@@ -24,12 +24,12 @@ def run_seed_experiment(
     )
 
     with Progress(
-        TextColumn("[progress.description]{task.description}"),
-        MofNCompleteColumn(),
-        SpinnerColumn(),
-        BarColumn(),
-        TaskProgressColumn(),
-        TimeRemainingColumn(elapsed_when_finished=True),
+        TextColumn("[progress.description]{task.description}"),# type: ignore
+        MofNCompleteColumn(),       # type: ignore
+        SpinnerColumn(),            # type: ignore
+        BarColumn(),                # type: ignore
+        TaskProgressColumn(),       # type: ignore
+        TimeRemainingColumn(elapsed_when_finished=True), # type: ignore
         transient=False,    # Enable to remove bar after finished
         refresh_per_second=5  # Also sets rate for inner loop
     ) as progress:
@@ -39,64 +39,71 @@ def run_seed_experiment(
             set_seed(seed)
             # print(f"Training on seed {seed}")
 
-        model = GCN(
-            in_channels = dataset.num_node_features,
-            hidden_channels = cfg.hidden_channels,
-            out_channels = dataset.num_classes,
-            dropout = cfg.dropout,
-            layers = cfg.layers
-        )
+            model = GCN(
+                in_channels = dataset.num_node_features,
+                hidden_channels = cfg.hidden_channels,
+                out_channels = dataset.num_classes,
+                dropout = cfg.dropout,
+                layers = cfg.layers
+            )
 
-        training_result = train_model(
-            model,
-            data,
-            learning_rate=cfg.learning_rate,
-            max_epochs=cfg.max_epochs
-        )
+            training_result = train_model(
+                model,
+                data,
+                learning_rate=cfg.learning_rate,
+                max_epochs=cfg.max_epochs
+            )
 
-        _, predictions = predict(model, data)  # ignore raw scores
+            raw_predictions, predictions = predict(model, data)
 
-        # TODO: Evaluation function API (for the different types of evaluations/metrics we want to keep track of/calculate)
-        train_acc = global_accuracy(
-            predictions,
-            data.y,             # data.y is the correct classifications (labels)
-            data.train_mask
-        )
+            train_acc = global_accuracy(
+                predictions,
+                data.y,             # data.y is the correct classifications (labels)
+                data.train_mask
+            )
 
-        val_acc = global_accuracy(
-            predictions,
-            data.y,
-            data.val_mask
-        )
+            val_acc = global_accuracy(
+                predictions,
+                data.y,
+                data.val_mask
+            )
 
-        test_acc = global_accuracy(
-            predictions,
-            data.y,
-            data.test_mask
-        )
+            test_acc = global_accuracy(
+                predictions,
+                data.y,
+                data.test_mask
+            )
 
-        correct = predictions == data.y     # Which nodes were correctly classified
-        correct.int()
-        correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
-        # Correct_counts is a 2-tensor/matrix
+            correct = predictions == data.y     # Which nodes were correctly classified
+            correct.int()
+            correct_counts += correct.int()     # How many times a specific node was correctly classified (across all runs)
+            # Correct_counts is a 2-tensor/matrix
 
-        val_confusion = conf_mat(predictions, data.y, data.test_mask)
+            val_confusion = conf_mat(predictions, data.y, data.test_mask)
 
-        run_result = {
-            "seed": seed,
-            "best_epoch": training_result["best_epoch"],
-            "best_train_loss": training_result["best_train_loss"],
-            "best_val_loss": training_result["best_val_loss"],
-            "train_accuracy": train_acc,
-            "val_accuracy": val_acc,
-            "test_accuracy": test_acc,
-            "confusion_matrix": val_confusion
-        }
+            run_result = {
+                "seed": seed,
+                "best_epoch": training_result["best_epoch"],
+                "best_train_loss": training_result["best_train_loss"],
+                "best_val_loss": training_result["best_val_loss"],
 
-        run_results.append(run_result)
-        progress.update(task, advance=1)
+                "predictions": {
+                    "raw": raw_predictions,
+                    "discrete": predictions,
+                },
+                "model": model.state_dict(),
+
+                "train_accuracy": train_acc,
+                "val_accuracy": val_acc,
+                "test_accuracy": test_acc,
+                "confusion_matrix": val_confusion
+            }
+
+            run_results.append(run_result)
+            progress.update(task, advance=1)
 
     save_seed_result({
+        "dataset": cfg.dataset,
         "hyperparameters": cfg.to_dict(),
         "results": run_results
     })
