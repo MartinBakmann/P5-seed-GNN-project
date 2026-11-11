@@ -8,10 +8,10 @@ from training import (
 
 def main():
 
-    cfg = ExperimentConfig(num_seeds=5)
-    dataset, data = loaders.load_planetoid(consts.DATA_ROOT, consts.DATASETS["Cora"])
+    cfg = ExperimentConfig(num_seeds=50)
+    dataset, data = loaders.load_planetoid(consts.DATA_ROOT, cfg.dataset)
 
-    print("=== Cora Dataset ===")
+    print(f"=== {cfg.dataset.capitalize()} Dataset ===")
     print(f"Nodes: {data.num_nodes}")
     print(f"Edges: {data.num_edges}")
     print(f"Node features: {data.num_node_features}")
@@ -67,3 +67,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
