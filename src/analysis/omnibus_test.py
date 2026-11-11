@@ -26,11 +26,19 @@ def within_user_permutation(M, n_resamples=9999, seed=0):
     
     """
     return stats.permutation_test(
-        tuple(M.T), var_of_seed_means,
+        tuple(M.T), var_of_seed_acc,
         permutation_type="samples", vectorized=True,
         n_resamples=n_resamples, alternative="greater",
         batch=200, rng=seed,
     )
+
+def cochrans_q_test(M):
+    """Cochran's Q test for binary outcomes across k related samples (seeds).
+    
+    M is a 2D array where rows are users and columns are seeds, with binary values (0/1).
+    """
+    return stats.friedmanchisquare(*M)
+
 
 
 

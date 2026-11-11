@@ -8,7 +8,7 @@ from training import (
 
 def main():
 
-    cfg = ExperimentConfig(num_seeds=50)
+    cfg = ExperimentConfig(num_seeds=300)
     dataset, data = loaders.load_planetoid(consts.DATA_ROOT, cfg.dataset)
 
     print(f"=== {cfg.dataset.capitalize()} Dataset ===")
