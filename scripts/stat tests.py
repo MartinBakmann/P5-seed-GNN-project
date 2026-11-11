@@ -8,7 +8,7 @@ from analysis import calculate_class_metrics_by_seed
 
 
 dictionary = torch.load(
-    consts.RESULTS_ROOT / "baseline/results_2026-11-02.pt",
+    consts.RESULTS_ROOT / "baseline/results_2026-11-05.pt",
     map_location="cpu",
     weights_only=False
 )

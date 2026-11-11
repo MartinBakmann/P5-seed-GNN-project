@@ -8,7 +8,7 @@ from envs import consts
 from analysis import calculate_class_metrics_by_seed
 
 dictionary = torch.load(
-    consts.RESULTS_ROOT / "baseline/results_2026-11-02.pt",
+    consts.RESULTS_ROOT / "baseline/results_2026-11-05.pt",
     map_location="cpu",
     weights_only=False
 )
@@ -18,7 +18,7 @@ _, metrics = calculate_class_metrics_by_seed(dictionary["results"])
 # seed_data_list = torch.cat([d[f"{metric}"] for d in metrics]).numpy()
 
 # Assume `seed_data_list` is your list of dictionaries, one per seed
-class_idx = 5
+class_idx = 0
 
 # Extract correct counts and total counts across all seeds
 corrects    = np.array([seed['correct_count'][class_idx].item() for seed in metrics])
@@ -59,7 +59,7 @@ ax.hist(f1_scores, bins=10, density=True, alpha=0.6, color='skyblue', label='See
 
 # Plot fitted Beta PDF curve
 x = np.linspace(0, 1, 200)
-pdf_fitted = stats.beta.pdf(x, alpha, beta_param, loc, scale)
+pdf_fitted = stats.beta.pdf(x, alpha, beta_param, loc=loc, scale=scale)
 ax.plot(x, pdf_fitted, 'r-', lw=2, label=f'Fitted Beta (alpha={alpha:.2f}, beta={beta_param:.2f})')
 
 ax.set_title(f'Beta Distribution Fit for Class {class_idx} F1-Score Across Seeds')
