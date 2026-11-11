@@ -1,0 +1,60 @@
+import sys
+from itertools import combinations
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+def var_of_seed_acc(*samples, axis):
+    """Permutation statistic: variance of the per-seed means (location effect)."""
+    means = np.stack([np.mean(s, axis=axis) for s in samples])
+    return np.var(means, axis=0)
+
+def within_user_permutation(M, n_resamples=9999, seed=0):
+    """Shuffle seed labels within each user.
+    permutation_type='samples' permutes values across the k samples (seeds)
+    separately for each observation index (user) -- exactly the paired null.
+    
+    The idea is to shuffle the values accross seeds. If the mean is the same for all seeds, then the variance of the means should be small.
+    If the mean do not depende on the seed, then the variance of the means should change too much if we mix the values across seeds. 
+    If the variance of the means is too high, then we can reject the null hypothesis that the mean is the same for all seeds.
+
+    The test computes the variance of the means of the seeds, and then compares 
+    it to the distribution of variances obtained by permuting the seed labels within each user,
+    counting how many times the permuted variance is greater than or equal to the observed variance.
+
+    
+    """
+    return stats.permutation_test(
+        tuple(M.T), var_of_seed_means,
+        permutation_type="samples", vectorized=True,
+        n_resamples=n_resamples, alternative="greater",
+        batch=200, rng=seed,
+    )
+
+
+
+
+
+
+
+#Input:
+#list of vectors of hit/miss across nodes and seeds
+
+#tag element alle og udregn ACC/GNS
+    #beregn variance af gennemsnit for hver seed
+    #V_0 = variansen af gennemsnit for hver seed
+
+
+#Mix hver række hele vejen ned
+#Udregn ACC for blandingen
+#beregn variance af gennemsnit for hver seed
+#V_P = variansen af gennemsnit for hver seed
+
+    #V_0......... V_P 
+
+#Sammenlig V_0 med alle V_P
+    #Hvis V_P >= V_0, så er det et hit
+    #Hit's/antal permutations = p-value
+
+
