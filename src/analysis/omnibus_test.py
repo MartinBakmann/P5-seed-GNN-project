@@ -39,9 +39,50 @@ def cochrans_q_test(M):
     """
     return stats.friedmanchisquare(*M)
 
+def pairwise_test(wide):
+    # Post-hoc: exact McNemar = binomial test on discordant pairs
+    # The idea is to test all possible pairs of seeds. 
+    # For each pair, we count the number of users that hit only in 
+    # seed A and the number of users that hit only in seed B.
+    # We care about the holm-adjusted p-values, because we are doing multiple comparisons.
+    rows = []
+    for a, b in combinations(wide.columns, 2):
+        only_a = int(((wide[a] == 1) & (wide[b] == 0)).sum())
+        only_b = int(((wide[a] == 0) & (wide[b] == 1)).sum())
+        p = stats.binomtest(only_a, only_a + only_b, 0.5).pvalue if only_a + only_b else 1.0
+        rows.append((a, b, wide[a].mean() - wide[b].mean(), only_a, only_b, p))
+    post = pd.DataFrame(rows, columns=["seed_a", "seed_b", "hit_rate_diff", "a_only", "b_only", "p"])
+    post["p_holm"] = holm(post["p"])
+    print("\nPairwise exact McNemar (Holm):")
+    print(post.sort_values("p_holm").round(4).to_string(index=False))
+
+    # Per-user instability
+    row = wide.values.astype(int).sum(axis=1)
+    n, k = wide.values.shape
+    print(f"\nUsers that flip between hit and miss across seeds: {np.mean((row > 0) & (row < k)):.1%}")
 
 
-
+def holm(p):
+    """Holm step-down adjustment.
+    We need to adjust p-values for multiple comparisons, otherwise just by chance 
+    we will find some significant differences. 
+    
+    The Holm method is a step-down procedure that controls the family-wise error rate.
+    The idea is to sort the p-values, multiply each by the number of remaining hypotheses, 
+    and then take the cumulative maximum. Finally, we reorder to match the original order of p-values.
+    
+    Wikipedia: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method explains it well.
+    It is focus on what to accept or reject, not on the adjusted p-values themselves. 
+    But it is easy to go from the acceptance criteria to the adjusted p-values. 
+    As the acceptance is p <= alpha / (m - i + 1), we can multiply both sides by (m - i + 1) to get p * (m - i + 1) <= alpha.
+    Just by multiplying the p-values by (m - i + 1) we get the adjusted p-values.
+    """
+    p = np.asarray(p)
+    order = np.argsort(p)
+    adj = np.maximum.accumulate((len(p) - np.arange(len(p))) * p[order])
+    out = np.empty_like(adj)
+    out[order] = np.minimum(adj, 1.0)
+    return out
 
 
 
