@@ -24,13 +24,13 @@ def detect_accuracy_outliers(
         if value < lower_fence:
             outliers.append({
                 "seed": seed,
-                "value": value,
+                metric: value,
                 "reason": "below IQR fence"
             })
         if value > upper_fence:
             outliers.append({
                 "seed": seed,
-                "value": value,
+                metric: value,
                 "reason": "above IQR fence"
             })
 

@@ -10,7 +10,7 @@ def summarize_seed_accuracy(
 ) -> dict[str, Any]:
     _, values = get_seed_metric_values(results, metric)
 
-    if len(values) > 2:
+    if len(values) < 2:
         raise ValueError(f"At least 2 seeds are needed to measure spread")
 
     # sample stats (correction = 1), because the seeds we ran are a sample of all possible seeds
