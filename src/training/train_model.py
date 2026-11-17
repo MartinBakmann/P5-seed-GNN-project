@@ -85,7 +85,7 @@ def train_model(
                     best_train_loss = current_loss.item()
                     best_epoch = epoch
 
-            progress.update(task, advance=1)
+            progress.advance(task)
 
     # torch is mad, because Mapping and dict are different. It des not really matter, it works regardless (hence the warning suppresion at the top)
     model.load_state_dict(best_model_state) # When done with training, load the best weights. These weights are the ones used during evaluations.

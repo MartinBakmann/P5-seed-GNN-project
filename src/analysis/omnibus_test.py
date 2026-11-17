@@ -4,6 +4,8 @@ from itertools import combinations
 import numpy as np
 import pandas as pd
 from scipy import stats
+from torch import Tensor
+
 
 def var_of_seed_acc(*samples, axis):
     """Permutation statistic: variance of the per-seed means (location effect)."""
@@ -37,7 +39,35 @@ def cochrans_q_test(M):
     
     M is a 2D array where rows are users and columns are seeds, with binary values (0/1).
     """
-    return stats.friedmanchisquare(*M)
+    return stats.friedmanchisquare(*M.T)
+
+# Explicit version of the Cochran Q test (https://en.wikipedia.org/wiki/Cochran%27s_Q_test#Description)
+def seed_metrics(P):
+    """P: (n_nodes, k_seeds) array of 0/1 correctness."""
+    P = P.astype(float)
+    n, k = P.shape
+    C = P.sum(0)          # correct per seed
+    R = P.sum(1)          # correct per node
+    T = P.sum()
+    denom = k * T - (R ** 2).sum()
+    q = (k - 1) * (k * (C ** 2).sum() - T ** 2) / denom if denom > 0 else 0.0
+    acc = C / n
+    return {
+        "q": q,
+        "q_norm": q / (n * (k - 1)),
+        "acc_var": acc.var(ddof=1),
+        "acc_mean": acc.mean(),
+        "flip_frac": np.mean((R > 0) & (R < k)),
+    }
+
+# Bootstrapping confidence interval, so we can do stuff (and to compare configs better)
+def bootstrap_ci(P, n_boot=1000, seed=0):
+    rng = np.random.default_rng(seed)
+    k = P.shape[1]
+    boots = [seed_metrics(P[:, rng.integers(0, k, k)]) for _ in range(n_boot)]
+    df = pd.DataFrame(boots)
+    return df.quantile([0.025, 0.975])
+
 
 def pairwise_test(wide):
     # Post-hoc: exact McNemar = binomial test on discordant pairs

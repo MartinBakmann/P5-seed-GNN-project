@@ -14,7 +14,8 @@ def run_seed_experiment(
     dataset,
     data,
     seeds: range,       # Maybe update/delete typehint if relevant
-    cfg: ExperimentConfig
+    cfg: ExperimentConfig,
+    transient_progress: bool = False,
 ):
     run_results = []
 
@@ -30,7 +31,7 @@ def run_seed_experiment(
         BarColumn(),                # type: ignore
         TaskProgressColumn(),       # type: ignore
         TimeRemainingColumn(elapsed_when_finished=True), # type: ignore
-        transient=False,    # Enable to remove bar after finished
+        transient=transient_progress,    # Enable to remove bar after finished
         refresh_per_second=5  # Also sets rate for inner loop
     ) as progress:
         task = progress.add_task("Training seed:", total=len(seeds))
@@ -100,13 +101,16 @@ def run_seed_experiment(
             }
 
             run_results.append(run_result)
-            progress.update(task, advance=1)
+            progress.advance(task)
 
-    save_seed_result({
+    save_seed_result(
+        run_result={
         "dataset": cfg.dataset,
         "hyperparameters": cfg.to_dict(),
         "results": run_results
-    })
+        },
+        name=cfg.name
+    )
 
     # Average correct classification
     correct_rates = correct_counts.float() / len(seeds)
