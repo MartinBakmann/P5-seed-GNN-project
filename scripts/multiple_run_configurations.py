@@ -15,6 +15,10 @@ def config_experiment():
     # Alternatively arrange if we want start,stop,step
     base_cfg = ExperimentConfig()
 
+    # If we want to do more "fair" sampling of variables, we could use "Latin Hypercube Sampling"
+        # https://en.wikipedia.org/wiki/Latin_hypercube_sampling
+    # We should probably also add weight-decay to Adam optimiser, and have that be a variable
+
     dropout_cfgs = [dataclasses.replace(base_cfg, dropout=val, name=f"dropout_{val:.2f}")
                             for val in np.linspace(.2, .8, consts.NUM_VARIATIONS)]
 
