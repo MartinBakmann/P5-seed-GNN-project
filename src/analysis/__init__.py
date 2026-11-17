@@ -2,3 +2,4 @@ from .classes import *
 from .node_agreement import calculate_node_agreement
 from .seed_agreement_matrix import calculate_seed_agreement_matrix
 from .seed_accuracy_summary import summarize_seed_accuracy
+from .accuracy_confidence_interval import calculate_accuracy_confidence_interval
