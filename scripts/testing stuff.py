@@ -1,10 +1,7 @@
 import torch
-from gcn_seed_project import cfg
+from envs.consts import RESULTS_ROOT
 
-dictionary = torch.load(cfg.RESULTS_ROOT / "baseline/results_2026-10-28.pt")
-print("All results:")
-print(dictionary)
+dictionary = torch.load(RESULTS_ROOT / "baseline/results_2026-11-05.pt")
+print(f"{dictionary["hyperparameters"]}\n")
+print(dictionary["results"][0]["model"])
 
-print("\nConfusion Matrix for the first seed:")
-# in the list of results look at index 0 and get that run's confusion matrix
-print(dictionary["results"][0]["confusion_matrix"])

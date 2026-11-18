@@ -1,17 +1,17 @@
-from gcn_seed_project import (
+from envs import consts, ExperimentConfig
+from training import (
     loaders,
     save_node_results,
-    # save_model,
-    run_seed_experiment,
-    cfg
+    run_seed_experiment
 )
 
 
 def main():
 
-    dataset, data = loaders.load_planetoid(cfg.DATA_ROOT, cfg.DATASETS["Cora"])
+    cfg = ExperimentConfig(num_seeds=300)
+    dataset, data = loaders.load_planetoid(consts.DATA_ROOT, cfg.dataset)
 
-    print("=== Cora Dataset ===")
+    print(f"=== {cfg.dataset.capitalize()} Dataset ===")
     print(f"Nodes: {data.num_nodes}")
     print(f"Edges: {data.num_edges}")
     print(f"Node features: {data.num_node_features}")
@@ -28,31 +28,25 @@ def main():
     print(f"Test nodes: {data.test_mask.sum().item()}\n")
 
     print("=== Hyperparameters ===")
-    print(cfg.HYPER)
+    print(cfg.to_dict())
     print()
 
-<<<<<<< Updated upstream
-    seeds = range(cfg.LAYOUT_SEED, cfg.LAYOUT_SEED + cfg.NUM_SEEDS)
-=======
-    seeds = range(consts.LAYOUT_SEED, consts.LAYOUT_SEED + cfg.num_seeds + 15)
->>>>>>> Stashed changes
+
+    seeds = range(consts.LAYOUT_SEED, consts.LAYOUT_SEED + cfg.num_seeds)
+
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
         data=data,
         seeds=seeds,
-        hidden_channels=cfg.HIDDEN_CHANNELS,
-        dropout=cfg.DROPOUT,
-        learning_rate=cfg.LEARNING_RATE,
-        max_epochs=cfg.MAX_EPOCHS,
-        layers=cfg.LAYERS,
+        cfg=cfg
     )
 
     node_df = save_node_results(
         data=data,
         correct_counts=correct_counts,
         correct_rates=correct_rates,
-        path=cfg.RESULTS_ROOT / "node_results.csv"
+        path=consts.RESULTS_ROOT / "node_results.csv"
     )
 
     print()
@@ -75,3 +69,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

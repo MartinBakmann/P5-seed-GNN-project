@@ -3,8 +3,9 @@ from torch import Tensor
 import torch
 
 
-def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
+def calculate_class_metrics_by_seed(results: dict):
     metrics_by_seed = {}
+    all_metrics_list = []
 
     for run_result in results:
         seed = run_result["seed"]
@@ -20,6 +21,7 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
             raise ValueError(f"Confusion matrix for seed {seed} is uneven")
 
         all_metrics = calculate_class_metrics(confusion_matrix)
+        all_metrics_list.append(all_metrics)
 
         num_classes = confusion_matrix.shape[0]
         metrics_by_seed[seed] = {}
@@ -46,7 +48,7 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
         #     metrics_by_seed[seed][f"class{class_idx}"] =\
         #         calculate_class_metrics(confusion_matrix, class_idx)
 
-    return metrics_by_seed
+    return metrics_by_seed, all_metrics_list
 
 # For reference:
 # Python list slicing: [start:stop:step]. So, [cls:] = all elements starting from index cls.
@@ -99,3 +101,55 @@ def calculate_class_metrics(cm: Tensor) -> dict[str, Tensor | dict[str, Tensor]]
             "sum_col": sum_col
         },
     }
+
+def save_class_metrics_per_seed(
+    metrics_by_seed: dict,
+    path: str
+) -> None:
+
+    torch.save(metrics_by_seed, path)
+
+def calculate_class_spread(
+    metrics_by_seed: dict,
+    metric: str = "recall"
+) -> dict[str, Any]:
+
+    spread_by_class = {}
+
+    # Get all classes from the first seed
+    first_seed = next(iter(metrics_by_seed))
+    classes = metrics_by_seed[first_seed].keys()
+
+    for class_no in classes:
+
+        # Collect the metric across all seeds
+        values = torch.stack([
+            metrics_by_seed[seed][class_no][metric]
+            for seed in metrics_by_seed
+        ]).float()
+
+        # Calculate spread
+        sd = torch.std(values, correction=0)
+        value_range = torch.max(values) - torch.min(values)
+
+        q1 = torch.quantile(values, 0.25)
+        q3 = torch.quantile(values, 0.75)
+        iqr = q3 - q1
+
+        spread_by_class[class_no] = {
+            metric: {
+                "sd": sd.item(),
+                "range": value_range.item(),
+                "iqr": iqr.item()
+            }
+        }
+
+    return spread_by_class
+
+
+def save_class_spread(
+    spread_by_class: dict,
+    path: str
+) -> None:
+
+    torch.save(spread_by_class, path)
