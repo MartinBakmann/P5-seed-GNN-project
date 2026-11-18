@@ -20,3 +20,7 @@ LAYOUT_SEED = 42
 NUM_VARIATIONS = 5
 
 DEGREE_ACCURACY_SPLIT = "test"
+
+SEED_ACCURACY_METRIC = "test_accuracy"
+CONFIDENCE_LEVEL = 0.95
+OUTLIER_IQR_MULTIPLIER = 1.5    # Tukey's fences; the same rule matplotlib boxplots use for fliers
