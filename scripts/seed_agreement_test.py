@@ -7,7 +7,7 @@ from diagrams import plot_seed_agreement_heatmap
 
 
 dictionary = torch.load(
-    consts.RESULTS_ROOT / "baseline/results_2026-11-03.pt",
+    consts.RESULTS_ROOT / "baseline/results_2026-11-11.pt",
     map_location="cpu",
     weights_only=False
 )

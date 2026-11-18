@@ -7,7 +7,7 @@ def calculate_seed_agreement_matrix(results: list[dict]) -> Tensor:
         raise ValueError("No results provided")
 
     predictions = torch.stack([
-        torch.as_tensor(run_result["predictions"])
+        torch.as_tensor(run_result["predictions"]["discrete"])
         for run_result in results
     ]) # Creates a tensor of [seeds, nodes]
 
