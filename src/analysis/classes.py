@@ -3,8 +3,9 @@ from torch import Tensor
 import torch
 
 
-def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
+def calculate_class_metrics_by_seed(results: dict):
     metrics_by_seed = {}
+    all_metrics_list = []
 
     for run_result in results:
         seed = run_result["seed"]
@@ -20,6 +21,7 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
             raise ValueError(f"Confusion matrix for seed {seed} is uneven")
 
         all_metrics = calculate_class_metrics(confusion_matrix)
+        all_metrics_list.append(all_metrics)
 
         num_classes = confusion_matrix.shape[0]
         metrics_by_seed[seed] = {}
@@ -46,7 +48,7 @@ def calculate_class_metrics_by_seed(results: dict) -> dict[str, Any]:
         #     metrics_by_seed[seed][f"class{class_idx}"] =\
         #         calculate_class_metrics(confusion_matrix, class_idx)
 
-    return metrics_by_seed
+    return metrics_by_seed, all_metrics_list
 
 # For reference:
 # Python list slicing: [start:stop:step]. So, [cls:] = all elements starting from index cls.

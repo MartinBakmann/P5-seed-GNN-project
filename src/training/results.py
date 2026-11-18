@@ -61,9 +61,11 @@ def save_model(model: nn.Module, name: str):
     torch.save(model.state_dict(), MODELS_ROOT / f"{name}.pt")
 
 
-def save_seed_result(run_result: Dict[str, Any]):
+def save_seed_result(run_result: Dict[str, Any], name: str = ""):
     Path(RESULTS_ROOT / "baseline").mkdir(
         parents=True,
         exist_ok=True
     )
-    torch.save(run_result, RESULTS_ROOT / f"baseline/results_{datetime.date.fromtimestamp(time.time())}.pt")
+
+    if name == "": name = datetime.date.fromtimestamp(time.time())
+    torch.save(run_result, RESULTS_ROOT / f"baseline/results_{name}.pt")
