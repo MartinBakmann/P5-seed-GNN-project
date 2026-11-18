@@ -58,6 +58,7 @@ def seed_metrics(P):
         "acc_var": acc.var(ddof=1),
         "acc_mean": acc.mean(),
         "flip_frac": np.mean((R > 0) & (R < k)),
+        # TODO: df (so we can say Q / df = 3.5 (3.5 times more than can be explained with random noise))
     }
 
 # Bootstrapping confidence interval, so we can do stuff (and to compare configs better)

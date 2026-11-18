@@ -13,7 +13,7 @@ def config_experiment():
 
     # Using linear spaced to define number of runs.
     # Alternatively arrange if we want start,stop,step
-    base_cfg = ExperimentConfig()
+    base_cfg = ExperimentConfig(num_seeds=300)
 
     # If we want to do more "fair" sampling of variables, we could use "Latin Hypercube Sampling"
         # https://en.wikipedia.org/wiki/Latin_hypercube_sampling
@@ -26,7 +26,7 @@ def config_experiment():
                             for val in np.linspace(.001, .01, consts.NUM_VARIATIONS)]
 
     layer_cfgs = [dataclasses.replace(base_cfg, layers=val, name=f"layer_{val}")
-                            for val in range(2, 5)] # Only three, because more layers would over-smooth
+                            for val in range(2, 7)] # Only three, because more layers would over-smooth
 
     channel_cfgs = [dataclasses.replace(base_cfg, hidden_channels=val, name=f"channel_{val}")
                             for val in [16, 32, 64, 128, 256]]
