@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import torch
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
@@ -18,6 +19,8 @@ DATASETS = {
 LAYOUT_SEED = 42
 
 NUM_VARIATIONS = 5
+
+DEVICE: torch.device
 
 DEGREE_ACCURACY_SPLIT = "test"
 

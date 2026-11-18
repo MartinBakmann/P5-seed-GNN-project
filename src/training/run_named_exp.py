@@ -8,6 +8,7 @@ from training import (
 
 def run_named_experiment(cfg: ExperimentConfig, print_name: bool=False):
     dataset, data = loaders.load_planetoid(consts.DATA_ROOT, cfg.dataset)
+    data = data.to(consts.DEVICE)
 
     if print_name:
         print(f"Experiment: {cfg.name}")
@@ -26,7 +27,7 @@ def run_named_experiment(cfg: ExperimentConfig, print_name: bool=False):
 
     save_node_results(
         data=data,
-        correct_counts=correct_counts,
-        correct_rates=correct_rates,
+        correct_counts=correct_counts.cpu(),
+        correct_rates=correct_rates.cpu(),
         path=consts.RESULTS_ROOT / f"node_results_{cfg.name}.csv"
     )

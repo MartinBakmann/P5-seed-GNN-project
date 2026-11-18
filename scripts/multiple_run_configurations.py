@@ -1,20 +1,27 @@
 import numpy as np
 import dataclasses
 
+import torch
 from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
     SpinnerColumn, TimeRemainingColumn
-from sympy.printing.pytorch import torch
 
 from envs import ExperimentConfig, consts
-from training.run_named_exp import run_named_experiment
+
+from training import run_named_experiment, set_seed
 
 
 def config_experiment():
     # make run configurations
 
+    consts.DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    print(f"Using {consts.DEVICE}")
+
+    set_seed(0, deterministic=True) # Set cublas thing
+    # exit(0)
+
     # Using linear spaced to define number of runs.
     # Alternatively arrange if we want start,stop,step
-    base_cfg = ExperimentConfig(num_seeds=300)
+    base_cfg = ExperimentConfig(num_seeds=5)
 
     # If we want to do more "fair" sampling of variables, we could use "Latin Hypercube Sampling"
         # https://en.wikipedia.org/wiki/Latin_hypercube_sampling
@@ -33,8 +40,6 @@ def config_experiment():
                             for val in [16, 32, 64, 128, 256]]
 
     all_cfgs = dropout_cfgs + learning_rate_cfgs + layer_cfgs + channel_cfgs
-
-    torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
     with Progress(

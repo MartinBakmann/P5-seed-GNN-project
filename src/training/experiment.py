@@ -2,7 +2,7 @@ import torch
 from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
     SpinnerColumn, TimeRemainingColumn
 
-from envs import ExperimentConfig
+from envs import ExperimentConfig, consts
 from .model import GCN
 from .results import save_seed_result
 from .set_seed import set_seed
@@ -21,7 +21,8 @@ def run_seed_experiment(
 
     correct_counts = torch.zeros(
         data.num_nodes,
-        dtype=torch.int32
+        dtype=torch.int32,
+        device=consts.DEVICE
     )
 
     with Progress(
@@ -46,7 +47,7 @@ def run_seed_experiment(
                 out_channels = dataset.num_classes,
                 dropout = cfg.dropout,
                 layers = cfg.layers
-            )
+            ).to(consts.DEVICE)
 
             training_result = train_model(
                 model,
@@ -89,10 +90,10 @@ def run_seed_experiment(
                 "best_val_loss": training_result["best_val_loss"],
 
                 "predictions": {
-                    "raw": raw_predictions,
-                    "discrete": predictions,
+                    "raw": raw_predictions.cpu(),
+                    "discrete": predictions.cpu(),
                 },
-                "model": model.state_dict(),
+                "model": {k: v.cpu() for k, v in model.state_dict().items()},
 
                 "train_accuracy": train_acc,
                 "val_accuracy": val_acc,
