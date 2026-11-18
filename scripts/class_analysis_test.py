@@ -11,7 +11,7 @@ dictionary = torch.load(
     weights_only=False
 )
 
-class_metrics = calculate_class_metrics_by_seed(
+class_metrics, _ = calculate_class_metrics_by_seed(
     dictionary["results"]
 )
 
@@ -28,9 +28,6 @@ for metric in metrics:
     )
     plt.show()
 
-    print(
-        f"Seed {consts.LAYOUT_SEED} {metric}: {class_metrics[consts.LAYOUT_SEED]["class0"][f"{metric}"]}"
-    )
-    # break
+    print(f"Seed {consts.LAYOUT_SEED} {metric}: {class_metrics[f"{consts.LAYOUT_SEED}"]["class0"][f"{metric}"]}")
 
 print(class_metrics)
