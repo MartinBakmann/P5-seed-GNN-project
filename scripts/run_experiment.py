@@ -31,7 +31,9 @@ def main():
     print(cfg.to_dict())
     print()
 
+
     seeds = range(consts.LAYOUT_SEED, consts.LAYOUT_SEED + cfg.num_seeds)
+
 
     run_results, correct_counts, correct_rates = run_seed_experiment(
         dataset=dataset,
