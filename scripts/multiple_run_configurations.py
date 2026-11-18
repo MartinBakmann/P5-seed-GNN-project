@@ -3,6 +3,7 @@ import dataclasses
 
 from rich.progress import Progress, TextColumn, BarColumn, MofNCompleteColumn, TaskProgressColumn, \
     SpinnerColumn, TimeRemainingColumn
+from sympy.printing.pytorch import torch
 
 from envs import ExperimentConfig, consts
 from training.run_named_exp import run_named_experiment
@@ -32,6 +33,8 @@ def config_experiment():
                             for val in [16, 32, 64, 128, 256]]
 
     all_cfgs = dropout_cfgs + learning_rate_cfgs + layer_cfgs + channel_cfgs
+
+    torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 
     with Progress(
