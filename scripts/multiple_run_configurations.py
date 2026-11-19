@@ -21,7 +21,7 @@ def config_experiment():
 
     # Using linear spaced to define number of runs.
     # Alternatively arrange if we want start,stop,step
-    base_cfg = ExperimentConfig(num_seeds=5)
+    base_cfg = ExperimentConfig(num_seeds=200)
 
     # If we want to do more "fair" sampling of variables, we could use "Latin Hypercube Sampling"
         # https://en.wikipedia.org/wiki/Latin_hypercube_sampling
@@ -54,7 +54,7 @@ def config_experiment():
         task = progress.add_task("Running experiment:", total=len(all_cfgs))
 
         for cfg in all_cfgs:
-            run_named_experiment(cfg)
+            run_named_experiment(cfg, True)
 
             progress.advance(task)
 

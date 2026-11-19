@@ -4,7 +4,7 @@ from analysis import seed_metrics, bootstrap_ci
 from envs import consts
 
 for i in range(2, 5):
-    prediction_results = torch.load(consts.RESULTS_ROOT / f"baseline/results_layer_{i} (1).pt")
+    prediction_results = torch.load(consts.RESULTS_ROOT / f"baseline/results_layer_{i}.pt")
     dataset, data = loaders.load_planetoid(consts.DATA_ROOT, "Cora")
 
     predictions = torch.stack([result["predictions"]["discrete"] == data.y for result in prediction_results["results"]], dim=1).numpy()
