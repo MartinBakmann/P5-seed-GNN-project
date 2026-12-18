@@ -3,7 +3,7 @@ import torch
 from envs import consts
 from diagrams import plot_accuracy_boxplot
 
-data = torch.load(consts.RESULTS_ROOT / "baseline/results_2026-10-30.pt")
+data = torch.load(consts.RESULTS_ROOT / "baseline/results_2026-12-03.pt")
 
 fig = plot_accuracy_boxplot(
     data=data["results"],
