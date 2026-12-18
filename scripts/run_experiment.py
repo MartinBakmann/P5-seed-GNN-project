@@ -1,4 +1,5 @@
 from envs import consts, ExperimentConfig
+import torch
 from training import (
     loaders,
     save_node_results,
@@ -7,7 +8,7 @@ from training import (
 
 
 def main():
-
+    consts.DEVICE = torch.device("cpu")
     cfg = ExperimentConfig(num_seeds=300)
     dataset, data = loaders.load_planetoid(consts.DATA_ROOT, cfg.dataset)
 
